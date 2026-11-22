@@ -5683,23 +5683,43 @@
       if(omsetAreaAEAchievementCache&&!force){renderOmsetAreaAEAchievement();return;}
       if(omsetAreaAEAchievementLoading)return;
       omsetAreaAEAchievementLoading=true;
-      target.innerHTML='<div class="oa-muted">Mengambil pencapaian langsung dari masing-masing User AE...</div>';
+      target.innerHTML='<div class="oa-muted">Mengambil ringkasan pencapaian AE...</div>';
       try{
+        // Gunakan endpoint ringkasan backend: satu request, bukan meminta seluruh transaksi
+        // secara terpisah untuk setiap AE. Backend menghitung ringkasan langsung dari sheet POS.
+        const controller=new AbortController();
+        const timeoutId=setTimeout(()=>controller.abort(),45000);
+        let response;
+        try{
+          response=await fetch(AE_POS_GAS_URL,{
+            method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+            cache:'no-store',signal:controller.signal,
+            body:JSON.stringify({action:'getAEAreaAchievement'})
+          });
+        }catch(fetchErr){
+          if(fetchErr&&fetchErr.name==='AbortError')throw new Error('Permintaan ringkasan AE melebihi 45 detik. Periksa performa GAS POS.');
+          throw fetchErr;
+        }finally{clearTimeout(timeoutId);}
+        const raw=await response.text();
+        let result;try{result=JSON.parse(raw)}catch(e){throw new Error('Respons ringkasan AE dari GAS POS tidak valid.');}
+        if(!response.ok||result.status!=='success')throw new Error(result.message||'Gagal mengambil ringkasan pencapaian AE.');
+        const totals=new Map((Array.isArray(result.rows)?result.rows:[]).map(r=>[String(r.username||'').trim().toLowerCase(),r]));
         const users=(Array.isArray(globalDashboardData?.usersList)?globalDashboardData.usersList:[])
           .filter(u=>isAERole(u.role)&&String(u.username||u.user_id||u.id||'').trim())
-          .map(u=>({username:String(u.username||u.user_id||u.id).trim(),name:String(u.name||u.username||u.user_id||u.id).trim()}))
+          .map(u=>{
+            const username=String(u.username||u.user_id||u.id).trim();
+            const row=totals.get(username.toLowerCase())||{};
+            return {username,name:String(u.name||row.name||username).trim(),
+              total:Number(row.total)||0,reguler:Number(row.reguler)||0,
+              bigOrder:Number(row.bigOrder)||0,event:Number(row.event)||0,satelit:Number(row.satelit)||0};
+          })
           .sort((a,b)=>a.username.localeCompare(b.username,'id'))
           .slice(0,2);
         if(!users.length)throw new Error('Daftar user dengan role AE tidak ditemukan di database ADM.');
-        const responses=await Promise.all(users.map(async user=>{
-          const metrics=await fetchAEMetricsForSPV(user.username);
-          const totals=calcAETotalFromUserMetrics(metrics);
-          return {username:user.username,name:user.name,...totals};
-        }));
-        omsetAreaAEAchievementCache=responses;
+        omsetAreaAEAchievementCache=users;
         renderOmsetAreaAEAchievement();
       }catch(err){
-        target.innerHTML=`<div class="oa-muted" style="color:#b91c1c">Gagal membaca data dari User AE: ${oaEsc(err.message||err)} <button type="button" onclick="loadOmsetAreaAEAchievement(true)" style="margin-left:6px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;font-weight:700">Coba Lagi</button></div>`;
+        target.innerHTML=`<div class="oa-muted" style="color:#b91c1c">Gagal membaca ringkasan AE: ${oaEsc(err.message||err)} <button type="button" onclick="loadOmsetAreaAEAchievement(true)" style="margin-left:6px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;font-weight:700">Coba Lagi</button></div>`;
       }finally{omsetAreaAEAchievementLoading=false;}
     }
     function renderOmsetAreaAEAchievement(){
@@ -9729,7 +9749,16 @@
     function aeDOStartAlarm(){if(aeDOAlarmTimer)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;aeDOAudioCtx=aeDOAudioCtx||new AC();aeDOAudioCtx.resume?.();const beep=()=>{try{const o=aeDOAudioCtx.createOscillator(),g=aeDOAudioCtx.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.07;o.connect(g);g.connect(aeDOAudioCtx.destination);o.start();o.stop(aeDOAudioCtx.currentTime+.18);}catch(e){}};beep();aeDOAlarmTimer=setInterval(beep,1200);}catch(e){}}
     function aeDOCheckAlarm(orders){const pending=(orders||[]).filter(o=>o.status==='MENUNGGU KONFIRMASI'&&!aeDOOpenedOrders.has(String(o.orderId)));if(pending.length)aeDOStartAlarm();else aeDOStopAlarm();}
     function aeDOOpenOrder(id){aeDOOpenedOrders.add(String(id));aeDOStopAlarm();}
-    async function aeDOLoadInbox(options={}){
+    function aeDOFormatSchedule(dateValue,timeValue){
+ const raw=String(dateValue??'').trim(),time=String(timeValue??'').trim().slice(0,5);
+ const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(!m||/^1899|^1900/.test(raw))return time?('Tanggal belum ditentukan · '+time+' WIB'):'Tanggal belum ditentukan';
+ const y=+m[1],mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);
+ if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return 'Tanggal belum ditentukan';
+ const months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ return String(d).padStart(2,'0')+' '+months[mo-1]+' '+y+(time?' · '+time+' WIB':'');
+}
+async function aeDOLoadInbox(options={}){
       const box=document.getElementById('ae-do-inbox');if(!box)return;
       const silent=!!options.silent;
       if(!silent&&!box.dataset.loaded)box.innerHTML='<div class="ae-do-loading"><span class="ae-do-spinner"></span> Memuat pesanan…</div>';
@@ -9745,7 +9774,7 @@
           return `<article class="ae-do-order-card" onclick="aeDOOpenOrder('${aeEsc(o.orderId)}')">
             <div class="ae-do-order-top"><div><small class="ae-do-order-id">${aeEsc(o.orderId)}</small><h4>${aeEsc(o.outletName||'Outlet')}</h4></div><span class="ae-do-status ${statusClass}">${aeEsc(o.status||'-')}</span></div>
             <div class="ae-do-order-tags"><span class="ae-do-type ${typeClass}">${aeEsc(typeText)}</span><span>${aeEsc(o.paymentMethod||'Metode pembayaran -')}</span></div>
-            <div class="ae-do-order-customer"><b>${aeEsc(o.customer||'-')}</b><span>${aeEsc(o.phone||'-')}</span><span>${aeEsc(o.requestedDate||'')} ${aeEsc(o.requestedTime||'')}</span></div>
+            <div class="ae-do-order-customer"><b>${aeEsc(o.customer||'-')}</b><span>${aeEsc(o.phone||'-')}</span><span>${aeEsc(aeDOFormatSchedule(o.requestedDate,o.requestedTime))}</span></div>
             <p class="ae-do-items">${(o.items||[]).map(i=>`${aeEsc(i.name)} × ${i.qty}`).join(', ')}</p>
             <div class="ae-do-order-total"><span>Total <b>${aeMoney(o.total)}</b></span><small>DP ${aeMoney(o.dpAmount)} · Sisa ${aeMoney(o.remainingBalance)}</small></div>
             <details class="ae-do-order-details"><summary>Detail pesanan</summary><p>Alamat: ${aeEsc(o.address||'-')}<br>Catatan: ${aeEsc(o.notes||'-')}</p></details>
