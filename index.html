@@ -1523,6 +1523,68 @@
     .ae-menu-excel-actions .ae-btn.secondary{background:#f8fafc;color:#334155;border:1px solid #dbe3ef}
     .ae-menu-excel-actions .ae-btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #0f172a12}
     @media(max-width:640px){.ae-menu-toolbar{align-items:stretch}.ae-menu-excel-actions{display:grid;grid-template-columns:1fr}.ae-menu-excel-actions .ae-btn{justify-content:center}}
+
+
+    /* Sidebar khusus Admin — role lain tetap memakai navigasi horizontal. */
+    #app-section.admin-sidebar-mode { --admin-sidebar-width: 264px; }
+    #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav {
+      position: fixed; left: 0; top: 66px; bottom: 0; width: var(--admin-sidebar-width);
+      padding: 18px 14px; overflow-y: auto; overflow-x: hidden; z-index: 80;
+      background: #fff; border-right: 1px solid var(--border); border-bottom: 0;
+      box-shadow: 8px 0 24px rgba(15,23,42,.045);
+    }
+    #app-section.admin-sidebar-mode .app-navbar {
+      width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: stretch;
+      gap: 5px; padding: 0; background: transparent; overflow: visible;
+    }
+    #app-section.admin-sidebar-mode .app-navbar > .nav-item,
+    #app-section.admin-sidebar-mode .app-navbar > .admin-nav-group > summary {
+      width: 100%; min-height: 44px; padding: 11px 13px; border-radius: 11px;
+      justify-content: flex-start; font-size: .78rem; white-space: normal;
+    }
+    #app-section.admin-sidebar-mode .app-navbar > .admin-nav-group { display: block; width: 100%; }
+    #app-section.admin-sidebar-mode .app-navbar > .admin-nav-group > summary { display:flex; }
+    #app-section.admin-sidebar-mode .admin-nav-group-menu {
+      position: static; min-width: 0; max-width: none; margin: 4px 0 8px 12px;
+      padding: 4px; border: 0; border-left: 2px solid #fee2e2; border-radius: 0;
+      box-shadow: none; background: transparent;
+    }
+    #app-section.admin-sidebar-mode .admin-nav-group-menu .nav-item {
+      min-height: 38px; padding: 9px 10px; font-size: .72rem; white-space: normal;
+    }
+    #app-section.admin-sidebar-mode main { margin-left: var(--admin-sidebar-width); width: calc(100% - var(--admin-sidebar-width)); max-width: none; transition: margin-left .22s ease, width .22s ease; }
+    .admin-sidebar-toggle { display:inline-grid; place-items:center; border:1px solid var(--border); background:#fff; color:var(--text); width:38px; height:38px; border-radius:10px; cursor:pointer; flex-shrink:0; position:relative; z-index:200; pointer-events:auto; touch-action:manipulation; -webkit-appearance:none; appearance:none; }
+    .admin-sidebar-toggle i { pointer-events:none; }
+    @media(max-width:768px) {
+      #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav { z-index:1000; pointer-events:auto; }
+      #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav .app-navbar,
+      #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav .nav-item,
+      #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav .admin-nav-group > summary { pointer-events:auto; touch-action:manipulation; }
+    }
+    /* Header Admin: tombol toggle dan identitas brand selalu berkelompok di kiri. */
+    #app-section.admin-sidebar-mode > header { justify-content:flex-start; gap:14px; }
+    #app-section.admin-sidebar-mode > header .brand { flex:0 0 auto; min-width:0; margin:0; }
+    #app-section.admin-sidebar-mode > header .user-actions { margin-left:auto; flex:0 0 auto; }
+    #app-section.admin-sidebar-mode.admin-sidebar-collapsed .app-nav-container.admin-sidebar-nav { transform:translateX(-105%); }
+    #app-section.admin-sidebar-mode.admin-sidebar-collapsed main { margin-left:0; width:100%; }
+    @media(max-width:768px) {
+      #app-section.admin-sidebar-mode > header { position:relative; z-index:130; min-height:64px; }
+      #app-section.admin-sidebar-mode .admin-sidebar-toggle { position:relative; z-index:140; }
+      #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav {
+        top: 64px; width: min(78vw, 280px); max-width: 280px; padding: 14px 12px 18px;
+        transform: translateX(-105%); transition: transform .22s ease;
+        z-index: 120; box-shadow: 12px 0 35px #0f172a20;
+        border-radius: 0 0 14px 0;
+      }
+      #app-section.admin-sidebar-mode.admin-sidebar-open .app-nav-container.admin-sidebar-nav { transform: translateX(0); }
+      #app-section.admin-sidebar-mode main { margin-left: 0; width: 100%; }
+      #app-section.admin-sidebar-mode.admin-sidebar-collapsed .app-nav-container.admin-sidebar-nav { transform:translateX(-105%); }
+      #app-section.admin-sidebar-mode.admin-sidebar-collapsed main { margin-left:0; width:100%; }
+      #app-section.admin-sidebar-mode header { gap:10px; }
+      #app-section.admin-sidebar-mode .brand { flex:1; min-width:0; }
+      #app-section.admin-sidebar-mode .app-navbar { gap:4px; }
+    }
+
 </style>
 
 <style>
@@ -6014,6 +6076,41 @@
       appNavbarItems.innerHTML = html;
       // Aktifkan geser kiri/kanan untuk navigasi PSD, SPV, dan user cabang.
       appNavbarItems.classList.toggle('horizontal-scroll-nav', role === 'psd' || role === 'supervisor' || role === 'user' || role === 'cabang');
+      // Admin memakai sidebar; role lain tetap memakai navbar horizontal.
+      const appSection = document.getElementById('app-section');
+      const navContainer = document.getElementById('main-app-navbar');
+      const adminMode = role === 'admin';
+      if (appSection) appSection.classList.toggle('admin-sidebar-mode', adminMode);
+      if (navContainer) navContainer.classList.toggle('admin-sidebar-nav', adminMode);
+      const header = appSection && appSection.querySelector('header');
+      if (header && adminMode && !document.getElementById('admin-sidebar-toggle')) {
+        const toggle = document.createElement('button');
+        toggle.id = 'admin-sidebar-toggle';
+        toggle.type = 'button';
+        toggle.className = 'admin-sidebar-toggle';
+        toggle.setAttribute('aria-label', 'Sembunyikan atau tampilkan navigasi Admin');
+        toggle.setAttribute('title', 'Sembunyikan / tampilkan navigasi');
+        toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        const toggleAdminSidebar = (event) => {
+          if (event) { event.preventDefault(); event.stopPropagation(); }
+          const isMobile = window.matchMedia('(max-width: 768px)').matches;
+          if (isMobile) {
+            // Bersihkan state desktop agar rule collapsed tidak menimpa state mobile.
+            appSection.classList.remove('admin-sidebar-collapsed');
+            appSection.classList.toggle('admin-sidebar-open');
+            toggle.setAttribute('aria-expanded', appSection.classList.contains('admin-sidebar-open') ? 'true' : 'false');
+          } else {
+            appSection.classList.remove('admin-sidebar-open');
+            appSection.classList.toggle('admin-sidebar-collapsed');
+            toggle.setAttribute('aria-expanded', appSection.classList.contains('admin-sidebar-collapsed') ? 'false' : 'true');
+          }
+        };
+        // Gunakan click standar agar browser mobile tidak memproses tap dua kali.
+        // Event click juga kompatibel dengan keyboard dan aksesibilitas.
+        toggle.addEventListener('click', toggleAdminSidebar);
+        header.insertBefore(toggle, header.firstChild);
+      }
+      if (appSection && !adminMode) appSection.classList.remove('admin-sidebar-open');
       appNavbarItems.scrollLeft = 0;
     }
 
