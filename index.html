@@ -1561,7 +1561,12 @@
       #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav .nav-item,
       #app-section.admin-sidebar-mode .app-nav-container.admin-sidebar-nav .admin-nav-group > summary { pointer-events:auto; touch-action:manipulation; }
     }
-    /* Header Admin: tombol toggle dan identitas brand selalu berkelompok di kiri. */
+    /* Header: brand tetap di kiri, area akun menempel di kanan. */
+    #app-section > header { justify-content:flex-start; gap:14px; }
+    #app-section > header .brand { flex:0 0 auto; min-width:0; margin:0; }
+    #app-section > header .user-actions { margin-left:auto; flex:0 0 auto; }
+    /* Tombol navigasi hanya untuk Admin; role lain tidak menampilkan toggle. */
+    #app-section:not(.admin-sidebar-mode) > header .admin-sidebar-toggle { display:none !important; }
     #app-section.admin-sidebar-mode > header { justify-content:flex-start; gap:14px; }
     #app-section.admin-sidebar-mode > header .brand { flex:0 0 auto; min-width:0; margin:0; }
     #app-section.admin-sidebar-mode > header .user-actions { margin-left:auto; flex:0 0 auto; }
@@ -6110,7 +6115,12 @@
         toggle.addEventListener('click', toggleAdminSidebar);
         header.insertBefore(toggle, header.firstChild);
       }
-      if (appSection && !adminMode) appSection.classList.remove('admin-sidebar-open');
+      if (appSection && !adminMode) {
+        appSection.classList.remove('admin-sidebar-open', 'admin-sidebar-collapsed');
+        // Toggle dapat tertinggal saat berpindah dari sesi Admin ke role lain.
+        const staleToggle = document.getElementById('admin-sidebar-toggle');
+        if (staleToggle) staleToggle.remove();
+      }
       appNavbarItems.scrollLeft = 0;
     }
 
