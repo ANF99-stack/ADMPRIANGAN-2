@@ -1668,6 +1668,32 @@
   @media(prefers-reduced-motion:reduce){.ae-month-spinner,.ae-month-loading-dots:after{animation:none!important}}
 </style>
 
+
+<style id="kf-only-transaction-scroll">
+  #page-admin-kas-futsal #kf-admin-history,
+  #page-spv-kas-futsal #kf-spv-history {
+    max-height: 430px;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  #page-admin-kas-futsal #kf-admin-history thead th,
+  #page-spv-kas-futsal #kf-spv-history thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  @media (max-width: 760px) {
+    #page-admin-kas-futsal #kf-admin-history,
+    #page-spv-kas-futsal #kf-spv-history {
+      max-height: 360px;
+    }
+  }
+</style>
+
 </head>
 <body>
   <div id="session-restore-screen" role="status" aria-live="polite">
