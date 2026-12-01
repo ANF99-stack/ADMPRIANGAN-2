@@ -1646,6 +1646,28 @@
 .ae-do-order-tags{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.ae-do-order-tags>span,.ae-do-type,.ae-do-status{display:inline-flex;align-items:center;border-radius:999px;padding:6px 10px;background:#f1f5f9;color:#475569;font-size:.76rem;font-weight:750}.ae-do-type.pickup{background:#ede9fe;color:#6d28d9}.ae-do-type.delivery{background:#dbeafe;color:#1d4ed8}.ae-do-status.menunggu-konfirmasi{background:#fff7ed;color:#c2410c}.ae-do-status.dikonfirmasi{background:#ecfdf5;color:#047857}.ae-do-status.diproses{background:#eff6ff;color:#1d4ed8}.ae-do-status.selesai{background:#f0fdf4;color:#166534}.ae-do-order-customer{display:flex;gap:8px 14px;flex-wrap:wrap;color:#64748b;font-size:.84rem}.ae-do-order-customer b{color:#1e293b}.ae-do-items{margin:13px 0;color:#475569;font-size:.87rem;line-height:1.5}.ae-do-order-total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #edf0f5;border-bottom:1px solid #edf0f5}.ae-do-order-total b{color:#0f766e;font-size:1.05rem}.ae-do-order-total small{color:#64748b}.ae-do-order-details{margin-top:10px;color:#64748b;font-size:.84rem}.ae-do-order-details summary{cursor:pointer;font-weight:750;color:#475569}.ae-do-proof-row{margin-top:10px}.ae-do-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ae-do-actions .ae-btn{min-height:40px;border-radius:11px}.ae-do-actions .ae-btn:disabled{opacity:.8;cursor:wait}.ae-do-actions .is-loading{display:inline-flex;align-items:center;gap:8px}.ae-do-empty,.ae-do-loading{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:32px 16px;text-align:center;color:#64748b}.ae-do-empty>span{font-size:2rem}.ae-do-empty b{color:#1e293b}.ae-do-empty small{max-width:360px}.ae-do-empty.error{color:#b91c1c}.ae-do-spinner{display:inline-block;width:15px;height:15px;border:2px solid #cbd5e1;border-top-color:#6d5ce7;border-radius:50%;animation:aeDoSpin .7s linear infinite;vertical-align:middle}.ae-do-spinner-white{border-color:#ffffff66;border-top-color:#fff}@keyframes aeDoSpin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.ae-do-order-card{padding:14px;border-radius:15px}.ae-do-order-top{align-items:flex-start}.ae-do-order-total{align-items:flex-start;flex-direction:column}.ae-do-actions{display:grid;grid-template-columns:1fr 1fr}.ae-do-actions .ae-btn:first-child{grid-column:1/-1}}
 </style>
+
+<style id="ae-month-loading-style">
+  .ae-month-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ae-month-loading-inline{
+    display:none;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;
+    color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;
+    font-size:.74rem;font-weight:800;white-space:nowrap;
+  }
+  .ae-month-loading-inline.is-visible{display:inline-flex;animation:aeMonthFadeIn .18s ease-out both}
+  .ae-month-spinner{
+    width:15px;height:15px;flex:0 0 15px;border-radius:50%;
+    border:2px solid #bfdbfe;border-top-color:#2563eb;border-right-color:#0ea5e9;
+    animation:aeMonthSpin .65s linear infinite;
+  }
+  .ae-month-loading-dots:after{content:"";display:inline-block;width:1.1em;text-align:left;animation:aeMonthDots .9s steps(4,end) infinite}
+  #ae-dashboard-month.is-loading{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  @keyframes aeMonthSpin{to{transform:rotate(360deg)}}
+  @keyframes aeMonthFadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes aeMonthDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+  @media(prefers-reduced-motion:reduce){.ae-month-spinner,.ae-month-loading-dots:after{animation:none!important}}
+</style>
+
 </head>
 <body>
   <div id="session-restore-screen" role="status" aria-live="polite">
@@ -3463,7 +3485,11 @@
       <section id="ae-view" class="ae-shell" style="display:none">
         <div id="page-ae-dashboard" class="role-page-content">
           <div class="ae-hero"><div><h2>Dashboard Account Executive</h2><p>Omset Reguler mengikuti Primary AE; Event/Satelit mengikuti AE Pengelola akun POS; Big Order mengikuti pembuat order.</p></div><span class="ae-live"><i class="fa-solid fa-circle" style="font-size:.55rem;color:#4ade80"></i> MONITORING AE</span></div>
-          <div class="ae-kpis"><div class="ae-kpi"><small>Total Pencapaian AE</small><strong id="ae-total">Rp0</strong><span>Reguler + Big Order + Event + Satelit</span></div><div class="ae-kpi"><small>Big Order</small><strong id="ae-big-total">Rp0</strong><span>AE pembuat order</span></div><div class="ae-kpi"><small>Omset Event</small><strong id="ae-event-total">Rp0</strong><span id="ae-event-status">Menunggu integrasi POS</span></div><div class="ae-kpi"><small>Omset Satelit</small><strong id="ae-sat-total">Rp0</strong><span id="ae-sat-status">Menunggu tutup shift POS</span></div></div>
+          <div class="ae-panel" style="margin:14px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div><strong style="font-size:.9rem">Periode Pencapaian</strong><div class="ae-muted" style="font-size:.76rem;margin-top:3px">Data dashboard otomatis mengikuti bulan berjalan. Pilih bulan sebelumnya untuk melihat arsip.</div></div>
+            <div class="ae-month-control"><select id="ae-dashboard-month" class="ae-month-select" onchange="aeChangeDashboardMonth()" aria-label="Pilih bulan pencapaian" style="min-width:180px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:800;color:#334155"></select><span id="ae-month-loading-inline" class="ae-month-loading-inline" role="status" aria-live="polite"><span class="ae-month-spinner"></span> Memuat data<span class="ae-month-loading-dots"></span></span></div>
+          </div>
+          <div class="ae-kpis"><div class="ae-kpi"><small>Total Pencapaian AE</small><strong id="ae-total">Rp0</strong><span>Total bulan terpilih: Reguler + Big Order + Event + Satelit</span></div><div class="ae-kpi"><small>Big Order</small><strong id="ae-big-total">Rp0</strong><span>AE pembuat order</span></div><div class="ae-kpi"><small>Omset Event</small><strong id="ae-event-total">Rp0</strong><span id="ae-event-status">Menunggu integrasi POS</span></div><div class="ae-kpi"><small>Omset Satelit</small><strong id="ae-sat-total">Rp0</strong><span id="ae-sat-status">Menunggu tutup shift POS</span></div></div>
           <div class="ae-panel" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0"><i class="fa-solid fa-cash-register" style="color:#2563eb"></i> Realtime Omset Akun POS</h3><span class="ae-tag" id="ae-live-pos-status">Memuat data POS… · update otomatis 15 detik</span></div><div id="ae-live-pos-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px"><p class="ae-muted">Memuat akun POS yang dikelola AE ini…</p></div><div style="margin-top:18px"><h4 style="margin:0 0 10px">Transaksi Terbaru Semua Akun</h4><div id="ae-live-pos-transactions" class="ae-table-wrap ae-live-pos-table-scroll"></div></div><p class="ae-muted" style="margin-top:8px">Daftar ini hanya menampilkan akun POS yang dikelola AE yang sedang login. Akun Event/Satelit yang belum memiliki AE Pengelola dapat diklaim jika restonya masuk coverage AE.</p></div>
           <div class="ae-layout"><div class="ae-panel"><h3><i class="fa-solid fa-chart-column" style="color:#b91c1c"></i> Sumber Pencapaian</h3><div class="ae-bars"><div><div class="ae-bar-head"><span>Omset Reguler</span><b id="ae-reguler-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-reguler-bar" style="width:0%;background:linear-gradient(90deg,#0f766e,#2dd4bf)"></div></div></div><div><div class="ae-bar-head"><span>Big Order</span><b id="ae-big-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-big-bar" style="width:0%"></div></div></div><div><div class="ae-bar-head"><span>Event</span><b id="ae-event-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-event-bar" style="width:0%;background:linear-gradient(90deg,#2563eb,#38bdf8)"></div></div></div><div><div class="ae-bar-head"><span>Satelit</span><b id="ae-sat-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-sat-bar" style="width:0%;background:linear-gradient(90deg,#059669,#34d399)"></div></div></div></div><p class="ae-muted" style="margin-top:16px">Grafik mengikuti data yang tersedia. Omset Reguler dikreditkan ke Primary AE, Event/Satelit ke AE Pengelola akun POS, dan Big Order ke AE pembuat order.</p></div><div class="ae-panel"><h3><i class="fa-solid fa-bolt" style="color:#d97706"></i> Status Integrasi</h3><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7"><span class="ae-muted">Input Big Order</span><span class="ae-tag">AKTIF</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7"><span class="ae-muted">POS Event</span><span class="ae-tag" style="background:#dcfce7;color:#166534">TERHUBUNG</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0"><span class="ae-muted">POS Satelit / tutup shift</span><span class="ae-tag" style="background:#dcfce7;color:#166534">TERHUBUNG</span></div><div class="ae-notice">Pencapaian Event/Satelit dikreditkan kepada AE Pengelola akun POS setelah shift ditutup. Omset Reguler mengikuti Primary AE, sedangkan Big Order mengikuti username pembuat order.</div></div></div>
         </div>
@@ -9902,12 +9928,66 @@ async function aeDOLoadInbox(options={}){
     function aeDateToday(){return new Date().toLocaleDateString('en-CA')}
     function aeStatus(elId,text){const el=document.getElementById(elId);if(el)el.textContent=text}
 
+    // Periode dashboard AE berbasis bulan kalender; data lama tidak dihapus.
+    function aeMonthKey(value){
+      const raw=String(value??'').trim();
+      if(!raw)return '';
+      const iso=raw.match(/^(\\d{4})-(\\d{2})/);
+      if(iso)return iso[1]+'-'+iso[2];
+      const d=new Date(raw);
+      return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    }
+    function aeTxnDateValue(t){
+      return t?.date||t?.createdAt||t?.timestamp||t?.shiftClosedAt||t?.closedAt||t?.shift_closed_at||t?.closed_at||'';
+    }
+    function aeCurrentMonthKey(){
+      const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    }
+    function aeMonthLabel(key){
+      const [y,m]=String(key).split('-').map(Number);
+      return new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+    }
+
+    let aeDashboardMonthPending=false;
+    function aeShowDashboardMonthLoading(){
+      const indicator=document.getElementById('ae-month-loading-inline');
+      const select=document.getElementById('ae-dashboard-month');
+      indicator?.classList.add('is-visible');
+      select?.classList.add('is-loading');
+    }
+    function aeHideDashboardMonthLoading(){
+      document.getElementById('ae-month-loading-inline')?.classList.remove('is-visible');
+      document.getElementById('ae-dashboard-month')?.classList.remove('is-loading');
+    }
+    function aeChangeDashboardMonth(){
+      const select=document.getElementById('ae-dashboard-month');
+      if(select)select.blur();
+      aeDashboardMonthPending=true;
+      aeShowDashboardMonthLoading();
+      // Let the browser paint the spinner before starting the network request.
+      requestAnimationFrame(()=>setTimeout(()=>{
+        if(!aeDashboardRequestInFlight)renderAEDashboard();
+      },40));
+    }
+
+    function aePopulateDashboardMonths(orders,transactions){
+      const select=document.getElementById('ae-dashboard-month');if(!select)return aeCurrentMonthKey();
+      const current=select.value||aeCurrentMonthKey();
+      const keys=new Set([aeCurrentMonthKey()]);
+      [...(orders||[]),...(transactions||[])].forEach(x=>{const k=aeMonthKey(aeTxnDateValue(x));if(k)keys.add(k);});
+      const sorted=[...keys].sort((a,b)=>b.localeCompare(a));
+      select.innerHTML=sorted.map(k=>`<option value="${k}">${aeEsc(aeMonthLabel(k))}</option>`).join('');
+      select.value=keys.has(current)?current:aeCurrentMonthKey();
+      return select.value;
+    }
     let aeLiveMetricsCache=null, aeLiveAccountsCache=[], aeLiveRefreshTimer=null, aeLiveAccountsLoaded=false;
     // Hindari request metrics bertumpuk jika server POS lebih lambat dari interval refresh.
     let aeDashboardRequestInFlight=false;
     async function renderAEDashboard(){
-      if (aeDashboardRequestInFlight || document.hidden) return;
+      if (document.hidden) return;
+      if (aeDashboardRequestInFlight){aeDashboardMonthPending=true;return;}
       aeDashboardRequestInFlight=true;
+      aeDashboardMonthPending=false;
       try {
         // getAEMetrics sudah menyertakan bigOrders; satu request menjaga refresh realtime tetap ringan.
         const metrics=await aeApi({action:'getAEMetrics'});
@@ -9917,7 +9997,6 @@ async function aeDOLoadInbox(options={}){
         await loadAEPosAccountsForDashboard();
         renderAESelectedAccountTurnover();
         const orders=metrics.bigOrders||[];
-        const big=orders.reduce((a,x)=>a+(+x.amount||0),0);
         // Omset POS hanya diakui setelah shift berstatus CLOSED/TUTUP.
         // Tipe transaksi dicocokkan dengan master akun POS jika field tipe tidak ikut dikirim.
         const posRows=metrics.transactions||[];
@@ -9939,7 +10018,11 @@ async function aeDOLoadInbox(options={}){
             ['CLOSED','CLOSE','TUTUP','SHIFT CLOSED','SELESAI'].includes(s);
         };
         const txnAmount=t=>Number(t.total||t.amount||t.omset||t.grandTotal||t.grand_total||0)||0;
-        const closedPosRows=posRows.filter(isShiftClosed);
+        const selectedMonth=aePopulateDashboardMonths(orders,posRows);
+        const monthOrders=orders.filter(x=>aeMonthKey(aeTxnDateValue(x))===selectedMonth);
+        const monthPosRows=posRows.filter(x=>aeMonthKey(aeTxnDateValue(x))===selectedMonth);
+        const big=monthOrders.reduce((a,x)=>a+(+x.amount||0),0);
+        const closedPosRows=monthPosRows.filter(isShiftClosed);
         const eventRows=closedPosRows.filter(t=>getTxnPosType(t)==='EVENT');
         const satRows=closedPosRows.filter(t=>['SATELIT','SATELLITE'].includes(getTxnPosType(t)));
         const regularRows=closedPosRows.filter(t=>!['EVENT','SATELIT','SATELLITE'].includes(getTxnPosType(t)));
@@ -9959,6 +10042,12 @@ async function aeDOLoadInbox(options={}){
         aeStatus('ae-sat-status','Menampilkan data terakhir yang berhasil dimuat');
       } finally {
         aeDashboardRequestInFlight=false;
+        if(aeDashboardMonthPending){
+          // Keep the indicator visible until the queued month refresh completes.
+          setTimeout(()=>renderAEDashboard(),60);
+        }else{
+          aeHideDashboardMonthLoading();
+        }
       }
     }
 
@@ -10010,7 +10099,7 @@ async function aeDOLoadInbox(options={}){
     function renderAESelectedAccountTurnover(){
       const cards=document.getElementById('ae-live-pos-cards'),wrap=document.getElementById('ae-live-pos-transactions');if(!cards||!wrap)return;
       const all=(aeLiveMetricsCache?.transactions||[]);
-      const today=new Date().toLocaleDateString('en-CA');
+      const selectedMonth=document.getElementById('ae-dashboard-month')?.value||aeCurrentMonthKey();
       const getWho=t=>String(t.username||t.cashierUsername||t.posUsername||t.accountUsername||t.cashier||t.user||t.createdBy||'').toLowerCase();
       const getId=t=>String(t.accountId||t.posAccountId||t.cashierId||'');
       const matches=(t,a)=>{const who=getWho(t),id=getId(t);return (!!a.username&&who===String(a.username).toLowerCase())||(!!a.id&&id===String(a.id));};
@@ -10018,12 +10107,10 @@ async function aeDOLoadInbox(options={}){
       const isClosed=t=>{const s=String(t.shiftStatus||t.shift_status||t.shiftState||t.shift_state||'').trim().toUpperCase();return t.isShiftClosed===true||t.shiftClosed===true||t.shift_closed===true||!!(t.shiftClosedAt||t.shift_closed_at||t.closedAt||t.closed_at)||['CLOSED','CLOSE','TUTUP','SHIFT CLOSED','SELESAI'].includes(s);};
       cards.innerHTML=aeLiveAccountsCache.length?aeLiveAccountsCache.map((a,i)=>{
         const rows=all.filter(t=>matches(t,a));
-        // Panel realtime menjumlahkan transaksi hari ini termasuk shift OPEN.
-        // Kartu resmi Omset Event/Satelit di atas tetap dihitung terpisah dari transaksi CLOSED.
-        const dayRows=rows.filter(t=>String(t.date||t.createdAt||t.timestamp||t.shiftClosedAt||t.closedAt||'').slice(0,10)===today);
-        const closedRows=dayRows.filter(isClosed),openRows=dayRows.filter(t=>!isClosed(t));
-        const sum=dayRows.reduce((n,t)=>n+amount(t),0);const brand=String(a.brand||'-').toUpperCase();const type=String(a.type||a.posType||a.pos_type||'-').toUpperCase();
-        return `<div style="border:1px solid #e2e8f0;border-radius:13px;padding:15px;background:linear-gradient(145deg,#fff,#f8fafc);min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="ae-tag" style="background:${brand==='NGEUMI'?'#ffedd5':'#fee2e2'};color:${brand==='NGEUMI'?'#9a3412':'#b91c1c'}">${aeEsc(brand)}</span><span class="ae-tag">${aeEsc(type)}</span></div><h4 style="margin:12px 0 4px;overflow-wrap:anywhere">${aeEsc(a.username||'Akun POS')}</h4><div class="ae-muted" style="font-size:.82rem">${aeEsc(a.resto||'Resto belum ditentukan')}</div><div style="margin-top:15px;font-size:.78rem;color:#64748b">Omset Hari Ini (Realtime)</div><strong style="display:block;font-size:1.35rem;color:#0f766e;margin:3px 0 8px">${aeMoney(sum)}</strong><div class="ae-muted" style="font-size:.8rem">${dayRows.length} transaksi hari ini · ${openRows.length} berjalan · ${closedRows.length} tutup shift</div><div class="ae-muted" style="font-size:.75rem;margin-top:8px">${dayRows.length?'Transaksi ter-update otomatis':'Menunggu transaksi hari ini'}</div></div>`;
+        const monthRows=rows.filter(t=>aeMonthKey(aeTxnDateValue(t))===selectedMonth);
+        const closedRows=monthRows.filter(isClosed),openRows=monthRows.filter(t=>!isClosed(t));
+        const sum=monthRows.reduce((n,t)=>n+amount(t),0);const brand=String(a.brand||'-').toUpperCase();const type=String(a.type||a.posType||a.pos_type||'-').toUpperCase();
+        return `<div style="border:1px solid #e2e8f0;border-radius:13px;padding:15px;background:linear-gradient(145deg,#fff,#f8fafc);min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="ae-tag" style="background:${brand==='NGEUMI'?'#ffedd5':'#fee2e2'};color:${brand==='NGEUMI'?'#9a3412':'#b91c1c'}">${aeEsc(brand)}</span><span class="ae-tag">${aeEsc(type)}</span></div><h4 style="margin:12px 0 4px;overflow-wrap:anywhere">${aeEsc(a.username||'Akun POS')}</h4><div class="ae-muted" style="font-size:.82rem">${aeEsc(a.resto||'Resto belum ditentukan')}</div><div style="margin-top:15px;font-size:.78rem;color:#64748b">Omset ${aeEsc(aeMonthLabel(selectedMonth))}</div><strong style="display:block;font-size:1.35rem;color:#0f766e;margin:3px 0 8px">${aeMoney(sum)}</strong><div class="ae-muted" style="font-size:.8rem">${monthRows.length} transaksi · ${openRows.length} berjalan · ${closedRows.length} tutup shift</div><div class="ae-muted" style="font-size:.75rem;margin-top:8px">${monthRows.length?'Data bulan terpilih':'Belum ada transaksi pada bulan ini'}</div></div>`;
       }).join(''):'<p class="ae-muted">Belum ada akun POS terdaftar. Tambahkan akun pada menu Management Account → Akun POS.</p>';
       // Tabel historikal ringkas: satu baris per akun POS per tanggal.
       // Data historis tetap bersumber dari transaksi yang tersimpan di backend POS.
@@ -10047,17 +10134,13 @@ async function aeDOLoadInbox(options={}){
           if(time.localeCompare(current.latestTime)>0){current.latest=t;current.latestTime=time;}
         }
       });
-      // Limita historikal ke 7 hari terakhir agar tabel tetap pendek dan nyaman dibaca.
-      const cutoffDate=new Date();
-      cutoffDate.setHours(0,0,0,0);
-      cutoffDate.setDate(cutoffDate.getDate()-6);
-      const cutoffKey=cutoffDate.toLocaleDateString('en-CA');
+      // Arsip transaksi diringkas per akun dan tanggal untuk bulan yang dipilih.
       const allRows=Array.from(summaryByAccountDate.values())
-        .filter(x=>x.dateKey>=cutoffKey&&x.dateKey<=today)
+        .filter(x=>aeMonthKey(x.dateKey)===selectedMonth)
         .sort((a,b)=>b.dateKey.localeCompare(a.dateKey)||b.latestTime.localeCompare(a.latestTime));
       const fmtTime=value=>{const d=new Date(value);return isNaN(d.getTime())?value:d.toLocaleString('sv-SE',{hour12:false}).replace('T',' ');};
-      wrap.innerHTML='<table class="ae-table"><thead><tr><th>Waktu</th><th>Akun POS</th><th>Brand</th><th>Resto</th><th>Status Shift</th><th>Nominal (TOTAL OMSET)</th></tr></thead><tbody>'+(allRows.length?allRows.map(x=>{const t=x.latest,a=x.account;return `<tr><td>${aeEsc(fmtTime(x.latestTime)||x.dateKey||'-')}</td><td>${aeEsc(x.username||'-')}</td><td>${aeEsc(a?.brand||t.brand||'-')}</td><td>${aeEsc(a?.resto||t.resto||t.branch||'-')}</td><td>${isClosed(t)?'<span class="ae-tag">CLOSED</span>':'<span class="ae-tag" style="background:#dcfce7;color:#166534">AKTIF</span>'}</td><td>${aeMoney(x.total)}</td></tr>`}).join(''):'<tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada transaksi dalam 7 hari terakhir.</td></tr>')+'</tbody></table>';
-      aeStatus('ae-live-pos-status',''+aeLiveAccountsCache.length+' akun POS · diperbarui '+new Date().toLocaleTimeString('id-ID')+' · otomatis 3 detik');
+      wrap.innerHTML='<table class="ae-table"><thead><tr><th>Waktu</th><th>Akun POS</th><th>Brand</th><th>Resto</th><th>Status Shift</th><th>Nominal (TOTAL OMSET)</th></tr></thead><tbody>'+(allRows.length?allRows.map(x=>{const t=x.latest,a=x.account;return `<tr><td>${aeEsc(fmtTime(x.latestTime)||x.dateKey||'-')}</td><td>${aeEsc(x.username||'-')}</td><td>${aeEsc(a?.brand||t.brand||'-')}</td><td>${aeEsc(a?.resto||t.resto||t.branch||'-')}</td><td>${isClosed(t)?'<span class="ae-tag">CLOSED</span>':'<span class="ae-tag" style="background:#dcfce7;color:#166534">AKTIF</span>'}</td><td>${aeMoney(x.total)}</td></tr>`}).join(''):'<tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada transaksi pada bulan yang dipilih.</td></tr>')+'</tbody></table>';
+      aeStatus('ae-live-pos-status',''+aeLiveAccountsCache.length+' akun POS · periode '+aeMonthLabel(selectedMonth)+' · diperbarui '+new Date().toLocaleTimeString('id-ID'));
     }
     // Pengaman double-submit untuk semua form penyimpanan di area AE.
     // Tombol dikunci selama request berlangsung dan menampilkan spinner/loading.
