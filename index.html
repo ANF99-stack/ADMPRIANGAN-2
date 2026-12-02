@@ -3516,7 +3516,8 @@
             <div class="ae-month-control"><select id="ae-dashboard-month" class="ae-month-select" onchange="aeChangeDashboardMonth()" aria-label="Pilih bulan pencapaian" style="min-width:180px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:800;color:#334155"></select><span id="ae-month-loading-inline" class="ae-month-loading-inline" role="status" aria-live="polite"><span class="ae-month-spinner"></span> Memuat data<span class="ae-month-loading-dots"></span></span></div>
           </div>
           <div class="ae-kpis"><div class="ae-kpi"><small>Total Pencapaian AE</small><strong id="ae-total">Rp0</strong><span>Total bulan terpilih: Reguler + Big Order + Event + Satelit</span></div><div class="ae-kpi"><small>Big Order</small><strong id="ae-big-total">Rp0</strong><span>AE pembuat order</span></div><div class="ae-kpi"><small>Omset Event</small><strong id="ae-event-total">Rp0</strong><span id="ae-event-status">Menunggu integrasi POS</span></div><div class="ae-kpi"><small>Omset Satelit</small><strong id="ae-sat-total">Rp0</strong><span id="ae-sat-status">Menunggu tutup shift POS</span></div></div>
-          <div class="ae-panel" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0"><i class="fa-solid fa-cash-register" style="color:#2563eb"></i> Realtime Omset Akun POS</h3><span class="ae-tag" id="ae-live-pos-status">Memuat data POS… · update otomatis 15 detik</span></div><div id="ae-live-pos-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px"><p class="ae-muted">Memuat akun POS yang dikelola AE ini…</p></div><div style="margin-top:18px"><h4 style="margin:0 0 10px">Transaksi Hari Ini Semua Akun</h4><div id="ae-live-pos-transactions" class="ae-table-wrap ae-live-pos-table-scroll"></div></div><p class="ae-muted" style="margin-top:8px">Daftar ini hanya menampilkan akun POS yang dikelola AE yang sedang login. Akun Event/Satelit yang belum memiliki AE Pengelola dapat diklaim jika restonya masuk coverage AE.</p></div>
+          <div class="ae-panel" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0"><i class="fa-solid fa-cash-register" style="color:#2563eb"></i> Realtime Omset Akun POS</h3><span class="ae-tag" id="ae-live-pos-status">Memuat data POS… · update otomatis 15 detik</span></div><div id="ae-live-pos-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px"><p class="ae-muted">Memuat akun POS yang dikelola AE ini…</p></div><div style="margin-top:18px"><h4 style="margin:0 0 10px">Total Omset Akun POS</h4><div id="ae-live-pos-transactions" class="ae-table-wrap ae-live-pos-table-scroll"></div></div><p class="ae-muted" style="margin-top:8px">Daftar ini hanya menampilkan akun POS yang dikelola AE yang sedang login. Akun Event/Satelit yang belum memiliki AE Pengelola dapat diklaim jika restonya masuk coverage AE.</p></div>
+          
           <div class="ae-layout"><div class="ae-panel"><h3><i class="fa-solid fa-chart-column" style="color:#b91c1c"></i> Sumber Pencapaian</h3><div class="ae-bars"><div><div class="ae-bar-head"><span>Omset Reguler</span><b id="ae-reguler-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-reguler-bar" style="width:0%;background:linear-gradient(90deg,#0f766e,#2dd4bf)"></div></div></div><div><div class="ae-bar-head"><span>Big Order</span><b id="ae-big-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-big-bar" style="width:0%"></div></div></div><div><div class="ae-bar-head"><span>Event</span><b id="ae-event-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-event-bar" style="width:0%;background:linear-gradient(90deg,#2563eb,#38bdf8)"></div></div></div><div><div class="ae-bar-head"><span>Satelit</span><b id="ae-sat-label">Rp0</b></div><div class="ae-track"><div class="ae-fill" id="ae-sat-bar" style="width:0%;background:linear-gradient(90deg,#059669,#34d399)"></div></div></div></div><p class="ae-muted" style="margin-top:16px">Grafik mengikuti data yang tersedia. Omset Reguler dikreditkan ke Primary AE, Event/Satelit ke AE Pengelola akun POS, dan Big Order ke AE pembuat order.</p></div><div class="ae-panel"><h3><i class="fa-solid fa-bolt" style="color:#d97706"></i> Status Integrasi</h3><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7"><span class="ae-muted">Input Big Order</span><span class="ae-tag">AKTIF</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7"><span class="ae-muted">POS Event</span><span class="ae-tag" style="background:#dcfce7;color:#166534">TERHUBUNG</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0"><span class="ae-muted">POS Satelit / tutup shift</span><span class="ae-tag" style="background:#dcfce7;color:#166534">TERHUBUNG</span></div><div class="ae-notice">Pencapaian Event/Satelit dikreditkan kepada AE Pengelola akun POS setelah shift ditutup. Omset Reguler mengikuti Primary AE, sedangkan Big Order mengikuti username pembuat order.</div></div></div>
         </div>
         <div id="page-ae-input" class="role-page-content" style="display:none"><div class="ae-hero"><div><h2>Input Pencapaian</h2><p>Catat big order dan tinjau riwayat pencapaian per hari.</p></div></div><div class="ae-panel"><h3>Input Big Order</h3><form id="ae-big-form"><div class="ae-form-grid"><div class="ae-field"><label>Tanggal</label><input type="date" id="ae-big-date" required></div><div class="ae-field"><label>Resto (bisa pilih lebih dari satu)</label><select id="ae-big-restos" multiple size="5" required></select><small class="ae-muted">Daftar resto diambil dari data aplikasi yang tersedia. Gunakan Ctrl/⌘ untuk memilih beberapa resto.</small></div><div class="ae-field"><label>Nama / Keterangan Order</label><input id="ae-big-name" placeholder="Contoh: Order kantor / katering" required></div><div class="ae-field"><label>Omset (Rp)</label><input id="ae-big-amount" type="number" min="1" step="1" placeholder="0" required></div></div><button class="ae-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Simpan Big Order</button></form></div><div class="ae-panel" style="margin-top:14px"><h3>Riwayat Omset Reguler, Event, Satelit & Big Order per Hari</h3><div class="ae-form-grid"><div class="ae-field"><label>Periode bulan</label><input type="month" id="ae-history-date" onchange="renderAEHistory()"><small class="ae-muted">Otomatis menampilkan bulan terbaru yang memiliki data. Bulan lain tetap bisa dipilih.</small></div><div class="ae-field"><label>Sumber</label><select id="ae-history-source" onchange="renderAEHistory()"><option value="ALL">Semua sumber</option><option value="Reguler">Reguler (POS)</option><option value="Big Order">Big Order</option><option value="Satelit">Satelit (POS)</option><option value="Event">Event (POS)</option></select></div></div><div id="ae-history-table" class="ae-table-wrap"></div><p class="ae-muted" style="margin-top:8px">Riwayat menampilkan transaksi yang teratribusi ke AE ini. Omset Event/Satelit diakui setelah shift ditutup.</p></div></div>
@@ -9817,6 +9818,7 @@
       if(pageId==='page-ae-delivery-order'){aeDOLoadConfig();aeDOLoadInbox();window.aeDOPollTimer=setInterval(()=>{if(!document.hidden&&document.getElementById('page-ae-delivery-order')?.style.display!=='none')aeDOLoadInbox({silent:true});},30000);}
       if(pageId==='page-ae-dashboard'){
         renderAEDashboard();
+        renderAEDashboardHistory();
         // Refresh 30 detik menggantikan polling 3 detik yang terlalu rapat.
         aeLiveRefreshTimer=setInterval(()=>{
           if(!document.hidden && document.getElementById('page-ae-dashboard')?.style.display!=='none') renderAEDashboard();
@@ -10158,31 +10160,38 @@ async function aeDOLoadInbox(options={}){
         const sum=dayRows.reduce((n,t)=>n+amount(t),0);const brand=String(a.brand||'-').toUpperCase();const type=String(a.type||a.posType||a.pos_type||'-').toUpperCase();
         return `<div style="border:1px solid #e2e8f0;border-radius:13px;padding:15px;background:linear-gradient(145deg,#fff,#f8fafc);min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="ae-tag" style="background:${brand==='NGEUMI'?'#ffedd5':'#fee2e2'};color:${brand==='NGEUMI'?'#9a3412':'#b91c1c'}">${aeEsc(brand)}</span><span class="ae-tag">${aeEsc(type)}</span></div><h4 style="margin:12px 0 4px;overflow-wrap:anywhere">${aeEsc(a.username||'Akun POS')}</h4><div class="ae-muted" style="font-size:.82rem">${aeEsc(a.resto||'Resto belum ditentukan')}</div>${a.address?`<div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:.76rem;color:#64748b;line-height:1.4"><i class="fa-solid fa-location-dot" style="color:#ef4444;margin-top:2px"></i><span>${aeEsc(a.address)}</span></div>`:`<div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.74rem;color:#94a3b8"><i class="fa-solid fa-location-dot"></i><span>Alamat belum diisi</span></div>`}<div style="margin-top:15px;font-size:.78rem;color:#64748b">Omset Hari Ini</div><strong style="display:block;font-size:1.35rem;color:#0f766e;margin:3px 0 8px">${aeMoney(sum)}</strong><div class="ae-muted" style="font-size:.8rem">${dayRows.length} transaksi · ${openRows.length} berjalan · ${closedRows.length} tutup shift</div><div class="ae-muted" style="font-size:.75rem;margin-top:8px">${dayRows.length?'Transaksi hari ini':'Belum ada transaksi hari ini'}</div></div>`;
       }).join(''):'<p class="ae-muted">Belum ada akun POS terdaftar. Tambahkan akun pada menu Management Account → Akun POS.</p>';
-      // Ringkasan tabel realtime juga dibatasi untuk tanggal hari ini.
-      const summaryByAccountDate=new Map();
-      todayRows.forEach(t=>{
-        const rawDate=String(aeTxnDateValue(t)||'');
-        const dateKey=aeTxnDayKey(rawDate);
-        if(!dateKey)return;
-        const account=aeLiveAccountsCache.find(a=>matches(t,a))||{};
-        const username=String(account.username||t.username||t.cashierUsername||t.posUsername||t.accountUsername||t.cashier||'-').trim();
-        const accountKey=String(account.id||username).toLowerCase();
-        if(!accountKey||accountKey==='-')return;
-        const key=accountKey+'|'+dateKey;
-        const time=rawDate;
-        const current=summaryByAccountDate.get(key);
-        if(!current){
-          summaryByAccountDate.set(key,{account,username,dateKey,total:amount(t),latest:t,latestTime:time});
-        }else{
-          current.total+=amount(t);
-          if(time.localeCompare(current.latestTime)>0){current.latest=t;current.latestTime=time;}
-        }
-      });
-      const allRows=Array.from(summaryByAccountDate.values())
-        .sort((a,b)=>b.latestTime.localeCompare(a.latestTime));
-      const fmtTime=value=>{const d=new Date(value);return isNaN(d.getTime())?value:d.toLocaleString('sv-SE',{hour12:false}).replace('T',' ');};
-      wrap.innerHTML='<table class="ae-table"><thead><tr><th>Waktu</th><th>Akun POS</th><th>Brand</th><th>Resto</th><th>Status Shift</th><th>Nominal (TOTAL OMSET)</th></tr></thead><tbody>'+(allRows.length?allRows.map(x=>{const t=x.latest,a=x.account;return `<tr><td>${aeEsc(fmtTime(x.latestTime)||x.dateKey||'-')}</td><td>${aeEsc(x.username||'-')}</td><td>${aeEsc(a?.brand||t.brand||'-')}</td><td>${aeEsc(a?.resto||t.resto||t.branch||'-')}</td><td>${isClosed(t)?'<span class="ae-tag">CLOSED</span>':'<span class="ae-tag" style="background:#dcfce7;color:#166534">AKTIF</span>'}</td><td>${aeMoney(x.total)}</td></tr>`}).join(''):'<tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada transaksi hari ini.</td></tr>')+'</tbody></table>';
-      aeStatus('ae-live-pos-status',''+aeLiveAccountsCache.length+' akun POS · realtime hari ini '+todayKey+' · diperbarui '+new Date().toLocaleTimeString('id-ID'));
+      // Tabel menampilkan akumulasi omset per akun POS untuk satu bulan kalender.
+      // Mengikuti pilihan periode bulan pada dashboard; default bulan berjalan.
+      const monthSelect=document.getElementById('ae-dashboard-month');
+      const selectedMonth=monthSelect?.value||aeCurrentMonthKey();
+      const selectedMonthLabel=aeMonthLabel(selectedMonth);
+      const monthRows=all.filter(t=>aeMonthKey(aeTxnDateValue(t))===selectedMonth);
+      const accountTotals=aeLiveAccountsCache.map(a=>{
+        const monthAccountRows=monthRows.filter(t=>matches(t,a));
+        return {
+          account:a,
+          total:monthAccountRows.reduce((n,t)=>n+amount(t),0),
+          count:monthAccountRows.length
+        };
+      }).sort((a,b)=>b.total-a.total);
+      const grandTotal=accountTotals.reduce((n,x)=>n+x.total,0);
+      const accountCreatedDate=a=>{
+        const raw=a.createdAt||a.created_at||a.createdDate||a.created_date||
+          a.tanggalDibuat||a.tanggal_dibuat||a.createdOn||a.timestamp||'';
+        if(!raw)return '-';
+        const d=new Date(raw);
+        if(Number.isNaN(d.getTime()))return String(raw);
+        return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+      };
+      wrap.innerHTML='<div style="padding:0 0 10px;color:#64748b;font-size:.82rem">Periode: <strong>'+aeEsc(selectedMonthLabel)+'</strong></div>'+
+        '<table class="ae-table"><thead><tr><th>Akun POS</th><th>Brand</th><th>Resto</th><th>Tanggal Pertama Dibuat</th><th>Jumlah Transaksi</th><th>Total Omset Bulanan</th></tr></thead><tbody>'+
+        (accountTotals.length?accountTotals.map(x=>{
+          const a=x.account;
+          return `<tr><td><strong>${aeEsc(a.username||'Akun POS')}</strong></td><td>${aeEsc(a.brand||'-')}</td><td>${aeEsc(a.resto||'-')}</td><td>${aeEsc(accountCreatedDate(a))}</td><td>${x.count} transaksi</td><td><strong style="color:#0f766e">${aeMoney(x.total)}</strong></td></tr>`;
+        }).join(''):'<tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada transaksi pada bulan '+aeEsc(selectedMonthLabel)+'.</td></tr>')+
+        `<tr><td colspan="5" style="text-align:right"><strong>TOTAL SELURUH AKUN POS · ${aeEsc(selectedMonthLabel).toUpperCase()}</strong></td><td><strong style="color:#0f766e">${aeMoney(grandTotal)}</strong></td></tr>`+
+        '</tbody></table>';
+      aeStatus('ae-live-pos-status',''+aeLiveAccountsCache.length+' akun POS · total omset '+selectedMonthLabel+' · diperbarui '+new Date().toLocaleTimeString('id-ID'));
     }
     // Pengaman double-submit untuk semua form penyimpanan di area AE.
     // Tombol dikunci selama request berlangsung dan menampilkan spinner/loading.
@@ -10213,7 +10222,7 @@ async function aeDOLoadInbox(options={}){
         if(!restos.length){alert('Pilih minimal satu resto.');return}
         const order={date:document.getElementById('ae-big-date').value,restos,name:document.getElementById('ae-big-name').value.trim(),amount:Number(document.getElementById('ae-big-amount').value),createdBy:typeof currentUserName!=='undefined'?currentUserName:'AE'};
         const button=e.submitter||f.querySelector('button[type="submit"]');f.dataset.aeSaving='1';aeSetSubmitLoading(button,true,'Menyimpan Big Order...');
-        try { await aeApi({action:'saveBigOrder',order}); f.reset();document.getElementById('ae-big-date').value=aeDateToday();await renderAEHistory();await renderAEDashboard();alert('Big Order tersimpan di Google Sheets.'); }
+        try { await aeApi({action:'saveBigOrder',order}); f.reset();document.getElementById('ae-big-date').value=aeDateToday();await renderAEHistory();await renderAEDashboardHistory();await renderAEDashboard();alert('Big Order tersimpan di Google Sheets.'); }
         catch(err){alert('Big Order gagal disimpan ke server POS: '+err.message)}
         finally{f.dataset.aeSaving='0';aeSetSubmitLoading(button,false)}
       });
@@ -10312,6 +10321,57 @@ async function aeDOLoadInbox(options={}){
           .sort((a,b)=>normalizeHistoryDate(b.date).localeCompare(normalizeHistoryDate(a.date)));
         wrap.innerHTML='<div class="ae-history-scroll-controls"><button type="button" onclick="scrollAEHistory(\'up\')">↑ Scroll ke atas</button><button type="button" onclick="scrollAEHistory(\'down\')">↓ Scroll ke bawah</button></div><table class="ae-table"><thead><tr><th>Tanggal</th><th>Sumber</th><th>Resto</th><th>Keterangan</th><th>Omset</th></tr></thead><tbody>'+(rows.length?rows.map(x=>`<tr><td>${aeEsc(shortHistoryDate(x.date))}</td><td>${aeEsc(x.source)}</td><td>${aeEsc(x.resto||'-')}</td><td>${aeEsc(x.description||'-')}</td><td>${aeMoney(x.amount)}</td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;color:#64748b">Belum ada riwayat untuk filter ini.</td></tr>')+'</tbody></table>';
       }catch(e){wrap.innerHTML=`<p class="ae-muted" style="padding:12px">Gagal memuat riwayat POS: ${aeEsc(e.message)}</p>`}
+    }
+    async function renderAEDashboardHistory(){
+      const wrap=document.getElementById('ae-dashboard-history-table');if(!wrap)return;
+      const monthInput=document.getElementById('ae-dashboard-history-date');
+      const source=document.getElementById('ae-dashboard-history-source')?.value||'ALL';
+      wrap.innerHTML='<p class="ae-muted" style="padding:12px">Memuat seluruh riwayat transaksi…</p>';
+      try{
+        const [m,o]=await Promise.all([aeApi({action:'getAEMetrics'}),aeApi({action:'getBigOrders'})]);
+        const bigOrderRows=(o.orders||[]).map(x=>({...x,source:'Big Order',description:x.name,resto:x.resto||''}));
+        const posRows=(m.transactions||[])
+          .filter(x=>['Reguler','Event','Satelit'].includes(String(x.salesSource||'').trim()))
+          .map(x=>({...x,source:String(x.salesSource||'').trim(),description:x.id,resto:x.resto||'-',amount:x.total,date:String(x.date||'').slice(0,10)}));
+        const aggregatePosHistory=(sourceName,descriptionLabel)=>{
+          const groups=new Map();
+          posRows.filter(x=>x.source===sourceName).forEach(x=>{
+            const groupKey=String(x.date||'')+'||'+String(x.resto||'-');
+            if(!groups.has(groupKey))groups.set(groupKey,{...x,source:sourceName,description:`Total Omset ${descriptionLabel}`,amount:0,transactionCount:0});
+            const group=groups.get(groupKey);
+            group.amount+=Number(String(x.amount??0).replace(/[^0-9.-]/g,''))||0;
+            group.transactionCount++;
+          });
+          return Array.from(groups.values()).map(x=>({...x,description:`Total Omset ${descriptionLabel} (${x.transactionCount} transaksi)`}));
+        };
+        let rows=[
+          ...bigOrderRows,
+          ...posRows.filter(x=>x.source==='Reguler'),
+          ...aggregatePosHistory('Event','Event'),
+          ...aggregatePosHistory('Satelit','Satelit')
+        ];
+        const normalize=value=>{
+          const raw=String(value||'').trim();
+          if(/^\d{4}-\d{2}-\d{2}/.test(raw))return raw.slice(0,10);
+          const d=new Date(raw);
+          return Number.isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        };
+        const months=rows.map(x=>normalize(x.date).slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort();
+        const latestMonth=months.length?months[months.length-1]:'';
+        if(monthInput&&!monthInput.value)monthInput.value=latestMonth||new Date().toISOString().slice(0,7);
+        const selected=monthInput?.value||latestMonth;
+        rows=rows.filter(x=>(!selected||normalize(x.date).slice(0,7)===selected)&&(source==='ALL'||x.source===source))
+          .sort((a,b)=>normalize(b.date).localeCompare(normalize(a.date)));
+        const shortDate=value=>{
+          const d=normalize(value);if(!d)return '-';
+          const [y,m,day]=d.split('-').map(Number);
+          return `${String(day).padStart(2,'0')} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][m-1]||''} ${y}`;
+        };
+        wrap.innerHTML='<div style="max-height:420px;overflow:auto;overscroll-behavior:contain"><table class="ae-table"><thead><tr><th>Tanggal</th><th>Sumber</th><th>Resto</th><th>Keterangan</th><th>Omset</th></tr></thead><tbody>'+
+          (rows.length?rows.map(x=>`<tr><td>${aeEsc(shortDate(x.date))}</td><td>${aeEsc(x.source)}</td><td>${aeEsc(x.resto||'-')}</td><td>${aeEsc(x.description||'-')}</td><td>${aeMoney(x.amount)}</td></tr>`).join(''):
+          '<tr><td colspan="5" style="text-align:center;color:#64748b">Belum ada riwayat untuk bulan dan sumber ini.</td></tr>')+
+          '</tbody></table></div>';
+      }catch(e){wrap.innerHTML=`<p class="ae-muted" style="padding:12px">Gagal memuat riwayat transaksi: ${aeEsc(e.message)}</p>`}
     }
     window.scrollAEHistory=function(direction){
       const el=document.getElementById('ae-history-table');if(!el)return;
