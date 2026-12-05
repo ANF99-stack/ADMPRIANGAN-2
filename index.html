@@ -6022,12 +6022,42 @@
       const hist=document.getElementById('kf-'+prefix+'-history');if(hist)hist.innerHTML='<p>Memuat data kas…</p>';try{const pages=await kfRefreshPages(),owner=kfUser();let p=pages.find(x=>String(x.owner).toLowerCase()===owner.toLowerCase());if(!p&&pages.length)p=pages[0];const d=p?await kfGetDashboard(p):null;const tx=d?.transactions||[],incoming=d?.totalIn||0,outgoing=d?.totalOut||0;const put=(suffix,value)=>{const el=document.getElementById('kf-'+prefix+'-'+suffix);if(el)el.textContent=value;};put('balance',kfMoney(incoming-outgoing));put('in',kfMoney(incoming));put('out',kfMoney(outgoing));if(hist)hist.innerHTML=tx.length?`<table><thead><tr><th>Tanggal</th><th>SPV</th><th>Keterangan</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>${tx.slice().reverse().map(t=>`<tr><td>${kfEsc(t.date)}</td><td>${kfEsc(t.owner)}</td><td>${kfEsc(t.desc)}</td><td>${t.type==='MASUK'?'Kas Masuk':'Kas Keluar'}</td><td>${kfMoney(t.amount)}</td></tr>`).join('')}</tbody></table>`:'<p style="padding:12px;color:#64748b">Belum ada transaksi kas futsal.</p>';if(!p&&hist)hist.innerHTML='<p style="padding:12px;color:#64748b">Halaman Kas Futsal belum dibuat oleh Admin.</p>';}catch(e){if(hist)hist.innerHTML=`<p style="color:#b91c1c">Gagal memuat data: ${kfEsc(e.message)}</p>`;}}
     function renderKasFutsalPic(){renderKasFutsalReadonly('pic');}
 
+
+    // ===== SINGLE SIGN-ON ADM -> MODUL PEMBUKUAN =====
+    const PEMBUKUAN_GITHUB_URL = 'https://anf99-stack.github.io/PEMBUKUAN/';
+    async function openPembukuanFromAdm(element) {
+      const sessionToken = localStorage.getItem('resto_session_token') || '';
+      if (!sessionToken) {
+        alert('Sesi login ADM ini belum memiliki tiket integrasi. Silakan logout dan login kembali, lalu buka Pembukuan.');
+        return;
+      }
+      // Open synchronously during click so the browser does not block the new tab.
+      const target = window.open('about:blank', '_blank');
+      if (!target) {
+        alert('Browser memblokir tab baru. Izinkan pop-up untuk ADM lalu coba kembali.');
+        return;
+      }
+      try {
+        target.document.write('<!doctype html><title>Membuka Pembukuan</title><body style="font:14px Arial;padding:32px;color:#172554">Memverifikasi sesi ADM…</body>');
+        const result = await gasRequestJson({ action:'createPembukuanTicket', sessionToken }, { timeoutMs:15000, retries:1, retryDelayMs:500 });
+        if (!result || result.status !== 'success' || !result.data || !result.data.ticket) {
+          throw new Error(result && result.message ? result.message : 'ADM tidak dapat membuat tiket SSO Pembukuan.');
+        }
+        const url = PEMBUKUAN_GITHUB_URL + '?sso_ticket=' + encodeURIComponent(result.data.ticket);
+        target.location.replace(url);
+      } catch (err) {
+        try { target.close(); } catch (e) {}
+        alert('Gagal membuka Pembukuan: ' + (err && err.message ? err.message : String(err)));
+      }
+    }
+
     function setupNavbarForRole(role) {
       let html = '';
 
       if (role === 'admin') {
         html = `
           <div class="nav-item active" onclick="switchAdminNav('page-preview-user', this)"><i class="fa-solid fa-chart-line"></i><span>DASHBOARD ADMIN</span></div>
+          <div class="nav-item" onclick="openPembukuanFromAdm(this)"><i class="fa-solid fa-book-open"></i><span>PEMBUKUAN</span></div>
           <div class="nav-item" onclick="switchAdminNav('page-omset-area', this)"><i class="fa-solid fa-chart-column"></i><span>OMSET AREA</span></div>
 
           <details class="admin-nav-group">
@@ -6066,6 +6096,7 @@
       } else if (role === 'supervisor') {
         html = `
           <div class="nav-item active" onclick="switchRoleNav('page-spv-monitoring', this)"><i class="fa-solid fa-chart-pie"></i><span>Dashboard Monitoring</span></div>
+          <div class="nav-item" onclick="openPembukuanFromAdm(this)"><i class="fa-solid fa-book-open"></i><span>PEMBUKUAN</span></div>
           <div class="nav-item" onclick="switchRoleNav('page-spv-laporan-profit', this)"><i class="fa-solid fa-file-invoice-dollar"></i><span>LAPORAN PROFIT</span></div>
           <div class="nav-item" onclick="switchSupervisorOmsetArea(this)"><i class="fa-solid fa-chart-column"></i><span>OMSET AREA</span></div>
           <details class="admin-nav-group">
@@ -6085,6 +6116,7 @@
       } else if (role === 'psd') {
         html = `
           <div class="nav-item active" onclick="switchRoleNav('page-psd-monitoring', this)"><i class="fa-solid fa-chart-pie"></i><span>Dashboard Monitoring</span></div>
+          <div class="nav-item" onclick="openPembukuanFromAdm(this)"><i class="fa-solid fa-book-open"></i><span>PEMBUKUAN</span></div>
           <details class="admin-nav-group">
             <summary><i class="fa-solid fa-clipboard-user"></i><span>OPERASIONAL RESTO</span><i class="fa-solid fa-chevron-down" style="font-size:.6rem;"></i></summary>
             <div class="admin-nav-group-menu">
@@ -6112,6 +6144,7 @@
       } else {
         html = `
           <div class="nav-item active" onclick="switchRoleNav('page-user-laporan', this)"><i class="fa-solid fa-folder-open"></i><span>Laporan Cabang</span></div>
+          <div class="nav-item" onclick="openPembukuanFromAdm(this)"><i class="fa-solid fa-book-open"></i><span>PEMBUKUAN</span></div>
           <details class="admin-nav-group branch-checking-group">
             <summary><i class="fa-solid fa-clipboard-check"></i><span>CHECKING KARYAWAN</span><i class="fa-solid fa-chevron-down" style="font-size:.6rem;"></i></summary>
             <div class="admin-nav-group-menu">
@@ -7180,6 +7213,8 @@
           localStorage.setItem('resto_current_user', result.data.username);
           localStorage.setItem('resto_user_role', result.data.role);
           localStorage.setItem('resto_user_name', result.data.name);
+          if (result.data.session_token) localStorage.setItem('resto_session_token', result.data.session_token);
+          else localStorage.removeItem('resto_session_token');
           
           recordUserActivity(result.data.username);
           showDashboard(result.data.username);
@@ -9627,6 +9662,7 @@
       localStorage.removeItem('resto_current_user');
       localStorage.removeItem('resto_user_role');
       localStorage.removeItem('resto_user_name');
+      localStorage.removeItem('resto_session_token');
       localStorage.removeItem('resto_cached_data');
       
       appSection.style.display = 'none';
