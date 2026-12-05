@@ -7838,34 +7838,24 @@
     }
 
     function getAvailableRestoListFromDatabase() {
-      // Ambil nama outlet dari master user/data dashboard tanpa mengunci merek tertentu.
-      // Filter lama hanya menerima nama yang mengandung LAZATTO/NGEUMI sehingga dropdown
-      // bisa kosong ketika format nama resto berbeda.
-      const branchObj = globalDashboardData.branchLinks || {};
-      const usersList = globalDashboardData.usersList || [];
-      const restoSet = new Set();
-      const addResto = value => {
-        const raw = String(value == null ? '' : value).trim();
-        if (!raw) return;
-        const formatted = formatRestoName(raw);
-        if (!formatted || /^(admin|administrator|supervisor|spv|psd|ae|account eksekutif)$/i.test(formatted)) return;
-        restoSet.add(formatted);
-      };
-
-      // Nama outlet yang memang tercatat sebagai user cabang.
+      // Satu sumber daftar outlet untuk dropdown ADM: akun User Cabang pada Users!B.
+      // branchLinks dan SPV coverage tidak ditambahkan lagi karena keduanya dapat
+      // memuat akun/link lama, coverage historis, atau format nama ganda.
+      const usersList = Array.isArray(globalDashboardData.usersList) ? globalDashboardData.usersList : [];
+      const restoByKey = new Map();
+      const normalizeKey = value => String(value || '')
+        .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
       usersList.forEach(u => {
-        const role = String(u.role || '').trim().toLowerCase();
-        if (role === 'user' || role === 'cabang' || role === 'branch') addResto(u.name || u.nama || u.resto_name || u.restoName);
+        const role = String(u.role || u.user_role || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+        if (!['user','usercabang','cabang','branch'].includes(role)) return;
+        const raw = String(u.name || u.nama || u.resto_name || u.restoName || '').trim();
+        const formatted = formatRestoName(raw);
+        const key = normalizeKey(formatted || raw);
+        if (!key || /^(admin|administrator|supervisor|spv|psd|ae|account eksekutif)$/.test(key)) return;
+        if (!restoByKey.has(key)) restoByKey.set(key, formatted || raw);
       });
-
-      // Fallback untuk struktur data dashboard yang menyimpan outlet pada key branchLinks.
-      Object.keys(branchObj).forEach(k => {
-        const matchingUser = usersList.find(u => String(u.username || u.user_id || u.id || '').trim().toLowerCase() === String(k).trim().toLowerCase());
-        if (matchingUser) addResto(matchingUser.name || matchingUser.nama || matchingUser.resto_name || matchingUser.restoName);
-        else if (/lazatto|ngeumi|resto|outlet|cabang/i.test(String(k))) addResto(k);
-      });
-
-      return Array.from(restoSet).filter(Boolean).sort((a, b) => a.localeCompare(b, 'id'));
+      return Array.from(restoByKey.values()).sort((a, b) => a.localeCompare(b, 'id'));
     }
 
     function addSpvRestoItem(key, restoName = '', restoTimingData = null) {
@@ -9324,9 +9314,19 @@
     })();
 
     function updateAdminStats() {
-      const branches=globalDashboardData.branchLinks||{},users=Array.isArray(globalDashboardData.usersList)?globalDashboardData.usersList:[];
-      const roleOf=u=>String(u.role||u.user_role||'').trim().toLowerCase(),countRole=r=>users.filter(u=>roleOf(u)===r).length;
-      const spv=countRole('supervisor'),psd=countRole('psd'),branchCount=Object.keys(branches).length,admin=countRole('admin');
+      const users=Array.isArray(globalDashboardData.usersList)?globalDashboardData.usersList:[];
+      const roleOf=u=>String(u.role||u.user_role||'').trim().toLowerCase(),roleKey=u=>roleOf(u).replace(/[\s_-]+/g,'');
+      const countRole=r=>users.filter(u=>roleOf(u)===r).length;
+      const branchRoles=new Set(['user','usercabang','cabang','branch']);
+      const branchKeys=new Set();
+      users.forEach(u=>{
+        if(!branchRoles.has(roleKey(u))) return;
+        const name=String(u.name||u.nama||u.resto_name||u.restoName||'').trim();
+        const key=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' dan ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+        if(key) branchKeys.add(key);
+      });
+      // KPI Total Outlet menggunakan master outlet unik yang sama dengan dropdown.
+      const spv=countRole('supervisor'),psd=countRole('psd'),branchCount=branchKeys.size,admin=countRole('admin');
       const ae=users.filter(u=>['ae','account executive','account_executive'].includes(roleOf(u))).length;
       const internal=users.filter(u=>!['user','cabang','branch','supervisor','psd'].includes(roleOf(u))).length,links=branchCount*6+spv+20;
       const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
