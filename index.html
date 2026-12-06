@@ -3451,7 +3451,7 @@
         <div class="oa-filter"><div class="oa-field"><label>PERIODE DATA</label><select id="oa-period" onchange="changeOmsetAreaPeriod()"><option value="OMSET">OMSET (Lazatto)</option><option value="OMSET NGEUMI">OMSET NGEUMI</option></select></div><div class="oa-field"><label>ZONA</label><select id="oa-zone" onchange="renderOmsetArea()"><option value="ALL">Semua Zona</option><option value="GREEN">Green Zone</option><option value="YELLOW">Yellow Zone</option><option value="RED">Red Zone</option></select></div><div class="oa-field"><label>SPV</label><select id="oa-spv" onchange="renderOmsetArea()"><option value="ALL">Semua SPV</option></select></div><div class="oa-field"><label>CARI OUTLET / ID CABANG</label><input id="oa-search" placeholder="Ketik nama outlet atau ID..." oninput="renderOmsetArea()"></div><button class="oa-btn primary" onclick="renderOmsetArea()"><i class="fa-solid fa-filter"></i> Terapkan</button></div>
         <div id="oa-status" class="oa-status" style="margin-bottom:14px">Memuat data OMSET dari server...</div>
         <div class="oa-kpis"><div class="oa-card oa-kpi"><div class="oa-kpi-label"><i class="fa-solid fa-coins" style="color:#e11d2e"></i> TOTAL OMSET AREA</div><div id="oa-total-omset" class="oa-kpi-value">Rp0</div><div class="oa-kpi-note">Sesuai filter outlet dan SPV</div></div><div class="oa-card oa-kpi"><div class="oa-kpi-label"><i class="fa-solid fa-bullseye" style="color:#f59e0b"></i> TOTAL TARGET</div><div id="oa-total-target" class="oa-kpi-value">Rp0</div><div class="oa-kpi-note">Target harian setiap outlet × jumlah hari dalam bulan</div></div><div class="oa-card oa-kpi"><div class="oa-kpi-label"><i class="fa-solid fa-trophy" style="color:#10b981"></i> ACHIEVEMENT AREA</div><div id="oa-achievement" class="oa-kpi-value">0%</div><div class="oa-kpi-note">Actual area ÷ target area dari sheet OMSET</div></div><div class="oa-card oa-kpi"><div class="oa-kpi-label"><i class="fa-solid fa-store" style="color:#6366f1"></i> TOTAL OUTLET</div><div id="oa-outlet-count" class="oa-kpi-value">0</div><div class="oa-kpi-note">Outlet yang sesuai filter</div></div></div>
-        <div class="oa-panels"><div class="oa-zone-ae-stack"><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-chart-pie"></i> Komposisi Zona Outlet</h3><div id="oa-zone-chart"></div></div><div class="oa-card oa-target-achievement-card"><h3 class="oa-card-title"><i class="fa-solid fa-bullseye"></i> Achivment Target</h3><div id="oa-target-achievement"></div></div><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-user-tie"></i> Pencapaian AE</h3><div id="oa-ae-achievement"><div class="oa-muted">Memuat pencapaian AE...</div></div></div></div><div class="oa-zone-ae-stack"><div class="oa-card oa-spv-card"><h3 class="oa-card-title"><i class="fa-solid fa-people-group"></i> Pencapaian per SPV</h3><div id="oa-spv-chart"></div></div><div class="oa-card oa-bottom-outlet-card"><h3 class="oa-card-title"><i class="fa-solid fa-arrow-trend-down" style="color:#e11d2e"></i> 3 Resto Omset Terbawah</h3><div id="oa-bottom-outlet-chart"></div></div></div><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-ranking-star"></i> Top 5 Resto Omset Tertinggi</h3><div id="oa-top-outlet-chart"></div></div></div>
+        <div class="oa-panels"><div class="oa-zone-ae-stack"><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-chart-pie"></i> Komposisi Zona Outlet</h3><div id="oa-zone-chart"></div></div><div class="oa-card oa-target-achievement-card"><h3 class="oa-card-title"><i class="fa-solid fa-bullseye"></i> Achivment Target</h3><div id="oa-target-achievement"></div></div><div class="oa-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h3 class="oa-card-title" style="margin:0"><i class="fa-solid fa-user-tie"></i> Pencapaian AE</h3><select id="oa-ae-month" onchange="changeOmsetAreaAEMonth()" aria-label="Pilih bulan pencapaian AE" style="min-width:145px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font-weight:800"></select></div><div id="oa-ae-achievement"><div class="oa-muted">Memuat pencapaian AE...</div></div></div></div><div class="oa-zone-ae-stack"><div class="oa-card oa-spv-card"><h3 class="oa-card-title"><i class="fa-solid fa-people-group"></i> Pencapaian per SPV</h3><div id="oa-spv-chart"></div></div><div class="oa-card oa-bottom-outlet-card"><h3 class="oa-card-title"><i class="fa-solid fa-arrow-trend-down" style="color:#e11d2e"></i> 3 Resto Omset Terbawah</h3><div id="oa-bottom-outlet-chart"></div></div></div><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-ranking-star"></i> Top 5 Resto Omset Tertinggi</h3><div id="oa-top-outlet-chart"></div></div></div>
         <div class="oa-bottom"><div class="oa-card"><h3 class="oa-card-title"><i class="fa-solid fa-table-list"></i> Data Omset Outlet</h3><div class="oa-table-tools"><span id="oa-table-count" class="oa-muted">0 outlet</span><span style="flex:1"></span><button class="oa-btn" onclick="exportOmsetAreaExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button></div><div id="oa-table" class="oa-table-wrap"></div><div class="oa-pagination"><span id="oa-page-info" class="oa-muted"></span><div style="display:flex;gap:7px"><button class="oa-btn" onclick="changeOmsetAreaPage(-1)">‹ Sebelumnya</button><button class="oa-btn" onclick="changeOmsetAreaPage(1)">Berikutnya ›</button></div></div></div></div>
       </section>
 
@@ -5771,76 +5771,36 @@
           (!q||[r.branchId,r.spv,r.outlet].some(v=>String(v||'').toLowerCase().includes(q)));
       });
     }
-    let omsetAreaAEAchievementCache=null, omsetAreaAEAchievementLoading=false;
-    async function fetchAEMetricsForSPV(username){
-      const user=String(username||'').trim();
-      if(!user)throw new Error('Username AE kosong.');
-      const payload={
-        action:'getAEMetrics',
-        userId:user,username:user,requester:user,
-        role:'ae',userRole:'ae'
-      };
-      // Batasi waktu tunggu supaya widget tidak menggantung tanpa pesan.
-      const controller=new AbortController();
-      const timeoutId=setTimeout(()=>controller.abort(),60000);
-      let response;
-      try{
-        response=await fetch(AE_POS_GAS_URL,{
-          method:'POST',
-          headers:{'Content-Type':'text/plain;charset=utf-8'},
-          cache:'no-store',
-          signal:controller.signal,
-          body:JSON.stringify(payload)
-        });
-      }catch(fetchErr){
-        if(fetchErr&&fetchErr.name==='AbortError')throw new Error('Request getAEMetrics ke GAS POS melebihi 60 detik (timeout). Periksa deployment GAS POS dan performa pembacaan sheet.');
-        throw new Error('Koneksi ke GAS POS gagal: '+String(fetchErr&&fetchErr.message||fetchErr));
-      }finally{clearTimeout(timeoutId);}
-      const raw=await response.text();
-      let result;
-      try{result=JSON.parse(raw)}catch(e){throw new Error('Respons GAS POS tidak valid untuk AE '+user)}
-      if(!response.ok||result.status==='error')throw new Error(result.message||('Gagal membaca data AE '+user));
-      if(result.status!=='success')throw new Error('Data AE '+user+' belum berhasil diambil.');
-      return result;
+    let omsetAreaAEAchievementCache={}, omsetAreaAEAchievementLoading=false;
+    function initOmsetAreaAEMonth(){
+      const select=document.getElementById('oa-ae-month');if(!select)return;
+      if(select.options.length)return;
+      const now=new Date();
+      for(let i=0;i<12;i++){
+        const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+        const value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+        const label=d.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+        const option=document.createElement('option');option.value=value;option.textContent=label;
+        select.appendChild(option);
+      }
     }
-    function calcAETotalFromUserMetrics(metrics){
-      metrics=metrics||{};
-      const orders=Array.isArray(metrics.bigOrders)?metrics.bigOrders:[];
-      const big=orders.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
-      const transactions=Array.isArray(metrics.transactions)?metrics.transactions:[];
-      const closed=transactions.filter(t=>{
-        const status=String(t.shiftStatus||t.shift_status||t.shiftState||t.shift_state||'').trim().toUpperCase();
-        return t.isShiftClosed===true||t.shiftClosed===true||t.shift_closed===true||
-          !!(t.shiftClosedAt||t.shift_closed_at||t.closedAt||t.closed_at)||
-          ['CLOSED','CLOSE','TUTUP','SHIFT CLOSED','SELESAI'].includes(status);
-      });
-      const accountRows=Array.isArray(metrics.accounts)?metrics.accounts:[];
-      const accountForTxn=t=>{
-        const username=String(t.posUsername||t.pos_username||t.username||t.accountUsername||t.account_username||'').trim().toLowerCase();
-        return accountRows.find(a=>String(a.username||'').trim().toLowerCase()===username)||{};
-      };
-      const posType=t=>String(t.posType||t.pos_type||t.accountType||
-        accountForTxn(t).posType||accountForTxn(t).pos_type||accountForTxn(t).type||
-        t.type||t.salesSource||'').trim().toUpperCase();
-      const amount=t=>Number(t.total||t.amount||t.omset||t.grandTotal||t.grand_total||0)||0;
-      const event=closed.filter(t=>posType(t)==='EVENT').reduce((sum,t)=>sum+amount(t),0);
-      const satelit=closed.filter(t=>['SATELIT','SATELLITE'].includes(posType(t))).reduce((sum,t)=>sum+amount(t),0);
-      const reguler=closed.filter(t=>!['EVENT','SATELIT','SATELLITE'].includes(posType(t))).reduce((sum,t)=>sum+amount(t),0);
-      return {total:big+event+satelit+reguler,reguler,bigOrder:big,event,satelit};
+    function getOmsetAreaAEMonth(){
+      initOmsetAreaAEMonth();
+      return document.getElementById('oa-ae-month')?.value||(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();
     }
+    function changeOmsetAreaAEMonth(){loadOmsetAreaAEAchievement(true);}
     async function loadOmsetAreaAEAchievement(force=false){
       const target=document.getElementById('oa-ae-achievement');if(!target)return;
       const role=String(localStorage.getItem('resto_user_role')||'').trim().toLowerCase();
       const card=target.closest('.oa-card');
       if(role==='supervisor'){if(card)card.style.display='none';return;}
       if(card)card.style.display='';
-      if(omsetAreaAEAchievementCache&&!force){renderOmsetAreaAEAchievement();return;}
+      const month=getOmsetAreaAEMonth();
+      if(omsetAreaAEAchievementCache[month]&&!force){renderOmsetAreaAEAchievement();return;}
       if(omsetAreaAEAchievementLoading)return;
       omsetAreaAEAchievementLoading=true;
-      target.innerHTML='<div class="oa-muted">Mengambil ringkasan pencapaian AE...</div>';
+      target.innerHTML='<div class="oa-muted">Mengambil pencapaian AE bulan terpilih...</div>';
       try{
-        // Gunakan endpoint ringkasan backend: satu request, bukan meminta seluruh transaksi
-        // secara terpisah untuk setiap AE. Backend menghitung ringkasan langsung dari sheet POS.
         const controller=new AbortController();
         const timeoutId=setTimeout(()=>controller.abort(),45000);
         let response;
@@ -5848,7 +5808,7 @@
           response=await fetch(AE_POS_GAS_URL,{
             method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
             cache:'no-store',signal:controller.signal,
-            body:JSON.stringify({action:'getAEAreaAchievement'})
+            body:JSON.stringify({action:'getAEAreaAchievement',month:month})
           });
         }catch(fetchErr){
           if(fetchErr&&fetchErr.name==='AbortError')throw new Error('Permintaan ringkasan AE melebihi 45 detik. Periksa performa GAS POS.');
@@ -5870,18 +5830,20 @@
           .sort((a,b)=>a.username.localeCompare(b.username,'id'))
           .slice(0,2);
         if(!users.length)throw new Error('Daftar user dengan role AE tidak ditemukan di database ADM.');
-        omsetAreaAEAchievementCache=users;
+        omsetAreaAEAchievementCache[month]=users;
         renderOmsetAreaAEAchievement();
       }catch(err){
         target.innerHTML=`<div class="oa-muted" style="color:#b91c1c">Gagal membaca ringkasan AE: ${oaEsc(err.message||err)} <button type="button" onclick="loadOmsetAreaAEAchievement(true)" style="margin-left:6px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;font-weight:700">Coba Lagi</button></div>`;
-      }finally{omsetAreaAEAchievementLoading=false;}
+      }finally{omsetAreaAEAchievementLoading=false;if(getOmsetAreaAEMonth()!==month)loadOmsetAreaAEAchievement(true);}
     }
     function renderOmsetAreaAEAchievement(){
       const target=document.getElementById('oa-ae-achievement');if(!target)return;
-      const rows=Array.isArray(omsetAreaAEAchievementCache)?omsetAreaAEAchievementCache:[];
-      // Basis persentase: Total Omset Area keseluruhan, tidak mengikuti filter SPV/outlet.
+      const month=getOmsetAreaAEMonth();
+      const rows=Array.isArray(omsetAreaAEAchievementCache[month])?omsetAreaAEAchievementCache[month]:[];
+      // Persentase dibandingkan dengan total omset area pada periode dashboard yang sedang ditampilkan.
       const totalOmsetArea=(Array.isArray(omsetAreaRows)?omsetAreaRows:[]).reduce((sum,row)=>sum+(Number(row.omset)||0),0);
-      target.innerHTML=rows.length?`<div class="oa-ae-cards">${rows.map((r,i)=>{
+      const monthLabel=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+      target.innerHTML=rows.length?`<div class="oa-muted" style="margin:-3px 0 10px">Periode ${oaEsc(monthLabel)}</div><div class="oa-ae-cards">${rows.map((r,i)=>{
         const total=Number(r.total)||0,pct=totalOmsetArea?total/totalOmsetArea*100:0;
         const name=r.name||r.username||('AE '+(i+1));
         return `<div class="oa-ae-card">
@@ -5891,7 +5853,7 @@
           <div class="oa-ae-card-share">${pct.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})}% dari Total Omset Area</div>
           <div class="oa-ae-card-track"><span style="width:${Math.max(2,Math.min(100,pct))}%"></span></div>
         </div>`;
-      }).join('')}</div>`:'<div class="oa-muted">Belum ada user AE atau pencapaian yang dapat ditampilkan.</div>';
+      }).join('')}</div>`:'<div class="oa-muted">Belum ada pencapaian AE pada bulan ini.</div>';
     }
 
     function renderOmsetArea(){
