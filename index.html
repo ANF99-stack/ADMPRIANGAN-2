@@ -1796,7 +1796,7 @@
     </div>
 
     <main>
-      <div id="adm-main-page-mount" style="display:none"></div>
+      <div id="adm-main-page-mount" style="display:contents"></div>
       <!-- ================= USER CABANG VIEW ================= -->
       <div id="user-view" style="display: none;">
         
@@ -6112,8 +6112,8 @@
       if(!frame)throw new Error('Frame Pembukuan tidak ditemukan pada Index ADM.');
       if(!frame.dataset.listenerReady){
         frame.addEventListener('load',function(){
-          m5EmbeddedFrameReady=true;
-          m5InitializePembukuanFrame_();
+          m5EmbeddedFrameReady=!!(frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function');
+          if(m5EmbeddedFrameReady) m5InitializePembukuanFrame_();
         });
         frame.dataset.listenerReady='1';
       }
@@ -6126,21 +6126,29 @@
 
     function closePembukuanView_(){
       const page=document.getElementById('page-pembukuan');
-      if(!page || page.parentElement===document.getElementById('adm-main-page-mount'))return;
-      const host=page.parentElement;
-      if(host){
+      const mount=document.getElementById('adm-main-page-mount');
+      // Jangan pindahkan #page-pembukuan atau iframe-nya. Memindahkan iframe
+      // antar parent dapat memuat ulang srcdoc dan memutus state bridge sesi.
+      if(page) page.style.display='none';
+      const hostIds=['user-view','supervisor-view','psd-view','admin-view','ae-view'];
+      hostIds.forEach(id=>{
+        const host=document.getElementById(id);
+        if(!host)return;
         Array.from(host.children).forEach(child=>{
-          if(child===page)return;
           if(Object.prototype.hasOwnProperty.call(child.dataset,'m5DisplayBefore')){
             child.style.display=child.dataset.m5DisplayBefore;
             delete child.dataset.m5DisplayBefore;
           }
         });
-      }
-      page.style.display='none';
-      page.className='role-page-content';
-      const mount=document.getElementById('adm-main-page-mount');
-      if(mount)mount.appendChild(page);
+        if(Object.prototype.hasOwnProperty.call(host.dataset,'m5HostDisplayBefore')){
+          host.style.display=host.dataset.m5HostDisplayBefore;
+          delete host.dataset.m5HostDisplayBefore;
+        }
+      });
+      // Compatibilitas untuk versi lama: jika halaman pernah tertinggal di host,
+      // pindahkan hanya sekali kembali ke mount permanen, lalu jangan dipindahkan lagi.
+      if(page&&mount&&page.parentElement!==mount) mount.appendChild(page);
+      if(page) page.className='role-page-content';
     }
 
     // Dipanggil langsung oleh iframe srcdoc Pembukuan saat assertion perlu diperbarui.
@@ -6162,25 +6170,55 @@
       if(!sessionToken){alert('Sesi ADM tidak ditemukan. Silakan logout dan login kembali.');return;}
       const badge=document.getElementById('m5-parent-session-status');
       m5AdmSessionReady=false;m5PendingModulePage='';setPembukuanSubnavEnabled_(false);setPembukuanSubnavActive_('');
-      if(badge)badge.textContent='Membuka sesi Pembukuan…';
+      if(badge)badge.textContent='Menghubungkan ke sesi ADM…';
       try{
         stopCameraStream();closeAdminNavGroups();
         const roleHostId=role==='admin'?'admin-view':(['supervisor','spv'].includes(role)?'supervisor-view':(role==='psd'?'psd-view':'user-view'));
-        const host=document.getElementById(roleHostId),page=document.getElementById('page-pembukuan'),mount=document.getElementById('adm-main-page-mount');
+        const page=document.getElementById('page-pembukuan'),mount=document.getElementById('adm-main-page-mount');
+        const roleHostIds=['user-view','supervisor-view','psd-view','admin-view','ae-view'];
+        const host=document.getElementById(roleHostId);
         if(!host||!page||!mount)throw new Error('Area tampilan role ADM atau halaman Pembukuan tidak ditemukan.');
-        if(page.parentElement!==mount&&page.parentElement!==host)closePembukuanView_();
-        if(page.parentElement!==host){page.className=role==='admin'?'role-page-content admin-page-content':'role-page-content';host.appendChild(page);}
-        Array.from(host.children).forEach(child=>{if(child===page)return;if(!Object.prototype.hasOwnProperty.call(child.dataset,'m5DisplayBefore'))child.dataset.m5DisplayBefore=child.style.display||'';child.style.display='none';});
-        ['user-view','supervisor-view','psd-view','admin-view','ae-view'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=id===roleHostId?'block':'none';});
-        page.style.display='block';document.querySelectorAll('#app-navbar-items .nav-item').forEach(item=>item.classList.remove('active'));
-        if(element)element.classList.add('active');try{rememberLastPage('page-pembukuan');}catch(e){}
+
+        // #page-pembukuan berada di mount permanen (display:contents). Jangan
+        // append ke roleHost karena itu akan detach/recreate iframe srcdoc.
+        if(page.parentElement!==mount) mount.appendChild(page);
+        roleHostIds.forEach(id=>{
+          const roleHost=document.getElementById(id);
+          if(!roleHost)return;
+          if(!Object.prototype.hasOwnProperty.call(roleHost.dataset,'m5HostDisplayBefore')){
+            roleHost.dataset.m5HostDisplayBefore=roleHost.style.display||'';
+          }
+          roleHost.style.display=id===roleHostId?'block':'none';
+        });
+        // Sembunyikan isi role aktif tanpa memindahkan halaman Pembukuan.
+        Array.from(host.children).forEach(child=>{
+          if(!Object.prototype.hasOwnProperty.call(child.dataset,'m5DisplayBefore')){
+            child.dataset.m5DisplayBefore=child.style.display||'';
+          }
+          child.style.display='none';
+        });
+        document.querySelectorAll('#app-navbar-items .nav-item').forEach(item=>item.classList.remove('active'));
+        if(element)element.classList.add('active');
+        try{rememberLastPage('page-pembukuan');}catch(e){}
+        page.className='role-page-content';
+        page.style.display='block';
+
         m5PrepareEmbeddedFrame_();
-        if(m5EmbeddedFrameReady)m5InitializePembukuanFrame_();
-        if(badge)badge.textContent='Menghubungkan ke sesi ADM…';
-      }catch(err){m5AdmSessionReady=false;setPembukuanSubnavEnabled_(false);if(badge)badge.textContent='Gagal membuka Pembukuan';alert('Gagal membuka Pembukuan: '+(err&&err.message?err.message:String(err)));}
+        // Dalam browser tertentu, frame dapat tetap berisi dokumen srcdoc walau
+        // event load sebelumnya terlewat. Deteksi fungsi bridge secara langsung.
+        const frame=document.getElementById('m5-integrated-frame');
+        if(frame&&frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function'){
+          m5EmbeddedFrameReady=true;
+        }
+        if(m5EmbeddedFrameReady) m5InitializePembukuanFrame_();
+      }catch(err){
+        m5AdmSessionReady=false;setPembukuanSubnavEnabled_(false);
+        if(badge)badge.textContent='Gagal membuka Pembukuan';
+        alert('Gagal membuka Pembukuan: '+(err&&err.message?err.message:String(err)));
+      }
     }
 
-    window.addEventListener('message',function(event){
+    window.addEventListener('message' ,function(event){
       const frame=document.getElementById('m5-integrated-frame');
       if(!frame || event.source!==frame.contentWindow)return;
       const pageOrigin=String(window.location.origin||'');
