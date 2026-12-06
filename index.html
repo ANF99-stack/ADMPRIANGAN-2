@@ -11593,6 +11593,57 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
     .photo-loading-spinner{width:42px;height:42px;border:4px solid rgba(255,255,255,.22);border-top-color:#fff;border-right-color:#f97316;border-radius:50%;animation:photoLoadingSpin .75s linear infinite;box-shadow:0 0 18px rgba(249,115,22,.22)}
     @keyframes photoLoadingSpin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.photo-loading-spinner{animation:none;border-top-color:#f97316}}
+
+
+    /* OMSET AREA — soft, muted visual palette (visual-only; no data or behavior changes) */
+    #page-omset-area.oa-wrap{color:#263449;background:transparent}
+    #page-omset-area .oa-title{color:#263449}
+    #page-omset-area .oa-card,
+    #page-omset-area .oa-filter{background:#fff;border-color:#e7ebf1;box-shadow:0 3px 12px rgba(39,55,77,.035)}
+    #page-omset-area .oa-card{border-radius:16px}
+    #page-omset-area .oa-btn{border-color:#e1e6ed;color:#475569;background:#fff}
+    #page-omset-area .oa-btn.primary{background:#b96f76;color:#fff;border-color:#b96f76}
+    #page-omset-area .oa-btn.export{background:#edf5f0;color:#557b65;border-color:#d8e8dd}
+    #page-omset-area .oa-field input:focus,
+    #page-omset-area .oa-field select:focus{outline:none;border-color:#aab8c9;box-shadow:0 0 0 3px rgba(148,163,184,.13)}
+    #page-omset-area .oa-kpi:before{background:#c58b91}
+    #page-omset-area .oa-kpi:nth-child(2):before{background:#d2aa78}
+    #page-omset-area .oa-kpi:nth-child(3):before{background:#82aa98}
+    #page-omset-area .oa-kpi:nth-child(4):before{background:#929fc0}
+    #page-omset-area .oa-kpi-value{color:#263449}
+    #page-omset-area .oa-card-title{color:#29384d}
+    #page-omset-area .oa-card-title i{color:#b9787e}
+    #page-omset-area .oa-ae-card{background:linear-gradient(145deg,#fff 0%,#fafbfc 100%);border-color:#e8ebf0}
+    #page-omset-area .oa-ae-card:before{background:#c58b91}
+    #page-omset-area .oa-ae-card:nth-child(2):before{background:#8fa5bd}
+    #page-omset-area .oa-ae-card-icon{background:#f8eeee;color:#ae7379}
+    #page-omset-area .oa-ae-card:nth-child(2) .oa-ae-card-icon{background:#eef2f7;color:#7188a5}
+    #page-omset-area .oa-ae-card-total{color:#527f78}
+    #page-omset-area .oa-ae-card-track{background:#edf0f3}
+    #page-omset-area .oa-ae-card-track span{background:#c58b91}
+    #page-omset-area .oa-ae-card:nth-child(2) .oa-ae-card-track span{background:#8fa5bd}
+    #page-omset-area .oa-target-achievement-card{background:linear-gradient(145deg,#fff 0%,#fbf8f8 100%);border-color:#eadfe1}
+    #page-omset-area .oa-target-achievement-card .oa-card-title i,
+    #page-omset-area .oa-target-achievement-percent{color:#aa7379}
+    #page-omset-area .oa-target-achievement-track{background:#edf0f3}
+    #page-omset-area .oa-target-achievement-track span{background:#c58b91}
+    #page-omset-area .oa-target-achievement-metric{background:#ffffff;border-color:#e8ebf0}
+    #page-omset-area .oa-track{background:#edf0f3}
+    #page-omset-area .oa-table th{background:#f3f5f7;color:#475569}
+    #page-omset-area .oa-table td{border-top-color:#edf0f3}
+    #page-omset-area .oa-table tbody tr:hover{background:#faf7f7}
+    #page-omset-area .oa-zone.oa-green{background:#e8f1eb;color:#587b64}
+    #page-omset-area .oa-zone.oa-yellow{background:#f5f0e4;color:#92794c}
+    #page-omset-area .oa-zone.oa-red{background:#f5e9e9;color:#a66d72}
+    #page-omset-area .oa-rank-num{background:#f0f2f5;color:#64748b}
+    #page-omset-area .oa-status{background:#f4f6f8;color:#64748b}
+    #page-omset-area .oa-muted,#page-omset-area .oa-subtitle,#page-omset-area .oa-kpi-note{color:#788597}
+    /* soften common inline chart colors while retaining chart contrast */
+    #page-omset-area [style*="#ef233c"],#page-omset-area [style*="#e11d2e"],#page-omset-area [style*="#c1121f"]{filter:saturate(.58)}
+    #page-omset-area [style*="#f59e0b"],#page-omset-area [style*="#fb923c"]{filter:saturate(.62)}
+    #page-omset-area [style*="#10b981"],#page-omset-area [style*="#16a34a"]{filter:saturate(.58)}
+    #page-omset-area [style*="#6366f1"],#page-omset-area [style*="#2563eb"]{filter:saturate(.58)}
+
 </style>
 
 
