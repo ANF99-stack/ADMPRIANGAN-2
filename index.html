@@ -6092,6 +6092,14 @@
       // Jangan pindahkan #page-pembukuan atau iframe-nya. Memindahkan iframe
       // antar parent dapat memuat ulang srcdoc dan memutus state bridge sesi.
       if(page) page.style.display='none';
+      // Pulihkan semua halaman yang sempat disembunyikan saat Pembukuan dibuka,
+      // termasuk halaman bersama di luar host role (mis. Check Karyawan).
+      document.querySelectorAll('.role-page-content').forEach(otherPage=>{
+        if(Object.prototype.hasOwnProperty.call(otherPage.dataset,'m5GlobalDisplayBefore')){
+          otherPage.style.display=otherPage.dataset.m5GlobalDisplayBefore;
+          delete otherPage.dataset.m5GlobalDisplayBefore;
+        }
+      });
       const hostIds=['user-view','supervisor-view','psd-view','admin-view','ae-view'];
       hostIds.forEach(id=>{
         const host=document.getElementById(id);
@@ -6152,7 +6160,17 @@
           }
           roleHost.style.display=id===roleHostId?'block':'none';
         });
-        // Sembunyikan isi role aktif tanpa memindahkan halaman Pembukuan.
+        // Sembunyikan seluruh halaman lain, termasuk halaman bersama yang
+        // berada di luar host role (contoh: Check Karyawan). Ini mencegah
+        // halaman lama tertinggal dan menimpa Pembukuan.
+        document.querySelectorAll('.role-page-content').forEach(otherPage=>{
+          if(otherPage===page)return;
+          if(!Object.prototype.hasOwnProperty.call(otherPage.dataset,'m5GlobalDisplayBefore')){
+            otherPage.dataset.m5GlobalDisplayBefore=otherPage.style.display||'';
+          }
+          otherPage.style.display='none';
+        });
+        // Sembunyikan elemen non-halaman di dalam role aktif tanpa memindahkan iframe.
         Array.from(host.children).forEach(child=>{
           if(!Object.prototype.hasOwnProperty.call(child.dataset,'m5DisplayBefore')){
             child.dataset.m5DisplayBefore=child.style.display||'';
