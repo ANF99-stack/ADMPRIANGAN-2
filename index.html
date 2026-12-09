@@ -6032,6 +6032,56 @@
     let m5AdmSessionReady = false;
     let m5PendingModulePage = '';
     let m5SessionBridgePromise = null;
+    let m5SessionBridgeSessionKey = '';
+    let m5PreloadPromise = null;
+    let m5PreloadSessionKey = '';
+    let m5InitializedSessionKey = '';
+
+    // Kunci sesi lokal untuk memastikan hasil preload tidak dipakai lintas akun.
+    function m5CurrentSessionKey_(){
+      const user=String(localStorage.getItem('resto_current_user')||'').trim().toLowerCase();
+      const role=String(localStorage.getItem('resto_user_role')||'').trim().toLowerCase();
+      const token=String(localStorage.getItem('resto_session_token')||'');
+      return user&&role&&token ? user+'|'+role+'|'+token : '';
+    }
+    function m5WaitForEmbeddedFrameReady_(timeoutMs=12000){
+      const frame=document.getElementById('m5-integrated-frame');
+      if(frame&&frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function'){
+        m5EmbeddedFrameReady=true;return Promise.resolve(true);
+      }
+      return new Promise(resolve=>{
+        const started=Date.now();
+        const check=()=>{
+          if(frame&&frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function'){
+            m5EmbeddedFrameReady=true;resolve(true);return;
+          }
+          if(Date.now()-started>=timeoutMs){resolve(false);return;}
+          window.setTimeout(check,50);
+        };
+        check();
+      });
+    }
+    // Mulai pemuatan Pembukuan setelah login, secara background dan tanpa
+    // menahan tampilan dashboard ADM. Semua pemanggil berbagi satu preload.
+    function m5SchedulePembukuanPreload_(){
+      const key=m5CurrentSessionKey_();
+      const role=String(localStorage.getItem('resto_user_role')||'').trim().toLowerCase();
+      if(!key||isAERole(role))return Promise.resolve(false);
+      if(m5AdmSessionReady&&m5InitializedSessionKey===key)return Promise.resolve(true);
+      if(m5PreloadPromise&&m5PreloadSessionKey===key)return m5PreloadPromise;
+      m5PreloadSessionKey=key;
+      m5PreloadPromise=(async()=>{
+        // Beri browser satu kesempatan menyelesaikan render dashboard utama.
+        await new Promise(resolve=>window.setTimeout(resolve,180));
+        if(m5CurrentSessionKey_()!==key)return false;
+        try{m5PrepareEmbeddedFrame_();}
+        catch(err){console.warn('Preload Pembukuan tidak dapat dimulai:',err);return false;}
+        const ready=await m5WaitForEmbeddedFrameReady_();
+        if(!ready||m5CurrentSessionKey_()!==key)return false;
+        return m5InitializePembukuanFrame_(key);
+      })().catch(err=>{console.warn('Preload Pembukuan gagal; akan dicoba saat menu dibuka:',err);return false;});
+      return m5PreloadPromise;
+    }
     function setPembukuanSubnavEnabled_(enabled){document.querySelectorAll('#m5-module-subnav button').forEach(btn=>btn.disabled=!enabled);}
     function setPembukuanSubnavActive_(page){document.querySelectorAll('#m5-module-subnav button').forEach(btn=>btn.classList.toggle('active',String(btn.dataset.m5Page||'')===String(page||'')));}
     function selectPembukuanModuleFromAdm(page,button){
@@ -6049,24 +6099,53 @@
       return new TextDecoder('utf-8').decode(bytes);
     }
 
-    async function m5InitializePembukuanFrame_(){
+    async function m5InitializePembukuanFrame_(expectedSessionKey=''){
       const frame=document.getElementById('m5-integrated-frame'),badge=document.getElementById('m5-parent-session-status');
+      const sessionKey=String(expectedSessionKey||m5CurrentSessionKey_());
+      if(!sessionKey||sessionKey!==m5CurrentSessionKey_())return false;
       if(!frame||!frame.contentWindow||!m5EmbeddedFrameReady)return false;
-      if(m5SessionBridgePromise)return m5SessionBridgePromise;
-      m5SessionBridgePromise=(async()=>{
+      // Jika sudah terhubung untuk login yang sama, jangan meminta bootstrap ulang.
+      if(m5AdmSessionReady&&m5InitializedSessionKey===sessionKey){
+        setPembukuanSubnavEnabled_(true);
+        if(badge)badge.textContent='Terhubung dengan sesi ADM';
+        return true;
+      }
+      if(m5SessionBridgePromise&&m5SessionBridgeSessionKey===sessionKey)return m5SessionBridgePromise;
+      // Jika pengguna logout lalu login dengan akun lain saat preload lama masih
+      // berjalan, selesaikan bridge lama dahulu sebelum meminta bootstrap baru.
+      if(m5SessionBridgePromise&&m5SessionBridgeSessionKey!==sessionKey){
+        const previousBridge=m5SessionBridgePromise;
+        return Promise.resolve(previousBridge).catch(()=>false)
+          .then(()=>new Promise(resolve=>window.setTimeout(resolve,0)))
+          .then(()=>m5InitializePembukuanFrame_(sessionKey));
+      }
+      const bridgePromise=(async()=>{
         try{
-          if(badge)badge.textContent='Menyambungkan sesi ADM…';
+          if(badge)badge.textContent='Menyiapkan Pembukuan di latar belakang…';
           const initialize=frame.contentWindow.M5InitializeFromAdm;
           if(typeof initialize!=='function')throw new Error('Fungsi inisialisasi Pembukuan belum siap.');
           const result=await initialize.call(frame.contentWindow,true);
+          // Abaikan hasil lama bila akun/logout berubah ketika request masih berjalan.
+          if(m5CurrentSessionKey_()!==sessionKey)return false;
           if(!result||result.ok!==true)throw new Error('Pembukuan belum mengonfirmasi sesi ADM.');
+          m5InitializedSessionKey=sessionKey;
           m5AdmSessionReady=true;setPembukuanSubnavEnabled_(true);
-          if(badge)badge.textContent='Terhubung dengan sesi ADM';
+          if(badge)badge.textContent='Pembukuan siap · sesi ADM terhubung';
           if(m5PendingModulePage)selectPembukuanModuleFromAdm(m5PendingModulePage);
           return true;
-        }catch(err){m5AdmSessionReady=false;setPembukuanSubnavEnabled_(false);if(badge)badge.textContent='Gagal menghubungkan sesi ADM';console.error('Bridge sesi Pembukuan gagal:',err);return false;}
+        }catch(err){
+          if(m5CurrentSessionKey_()===sessionKey){
+            m5AdmSessionReady=false;m5InitializedSessionKey='';setPembukuanSubnavEnabled_(false);
+            if(badge)badge.textContent='Pembukuan belum siap · akan mencoba saat dibuka';
+          }
+          console.error('Bridge sesi Pembukuan gagal:',err);return false;
+        }
       })();
-      try{return await m5SessionBridgePromise;}finally{m5SessionBridgePromise=null;}
+      m5SessionBridgePromise=bridgePromise;m5SessionBridgeSessionKey=sessionKey;
+      try{return await bridgePromise;}
+      finally{
+        if(m5SessionBridgePromise===bridgePromise){m5SessionBridgePromise=null;m5SessionBridgeSessionKey='';}
+      }
     }
 
     function m5PrepareEmbeddedFrame_(){
@@ -6075,7 +6154,8 @@
       if(!frame.dataset.listenerReady){
         frame.addEventListener('load',function(){
           m5EmbeddedFrameReady=!!(frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function');
-          if(m5EmbeddedFrameReady) m5InitializePembukuanFrame_();
+          const sessionKey=m5CurrentSessionKey_();
+          if(m5EmbeddedFrameReady&&sessionKey) m5InitializePembukuanFrame_(sessionKey);
         });
         frame.dataset.listenerReady='1';
       }
@@ -6139,8 +6219,12 @@
       const sessionToken=localStorage.getItem('resto_session_token')||'';
       if(!sessionToken){alert('Sesi ADM tidak ditemukan. Silakan logout dan login kembali.');return;}
       const badge=document.getElementById('m5-parent-session-status');
-      m5AdmSessionReady=false;m5PendingModulePage='';setPembukuanSubnavEnabled_(false);setPembukuanSubnavActive_('');
-      if(badge)badge.textContent='Menghubungkan ke sesi ADM…';
+      const activeSessionKey=m5CurrentSessionKey_();
+      m5PendingModulePage='';
+      if(m5InitializedSessionKey!==activeSessionKey){m5AdmSessionReady=false;setPembukuanSubnavEnabled_(false);}
+      else{m5AdmSessionReady=true;setPembukuanSubnavEnabled_(true);}
+      setPembukuanSubnavActive_('');
+      if(badge)badge.textContent=m5AdmSessionReady?'Pembukuan siap · sesi ADM terhubung':'Menghubungkan sesi ADM…';
       try{
         stopCameraStream();closeAdminNavGroups();
         const roleHostId=role==='admin'?'admin-view':(['supervisor','spv'].includes(role)?'supervisor-view':(role==='psd'?'psd-view':'user-view'));
@@ -6190,7 +6274,13 @@
         if(frame&&frame.contentWindow&&typeof frame.contentWindow.M5InitializeFromAdm==='function'){
           m5EmbeddedFrameReady=true;
         }
-        if(m5EmbeddedFrameReady) m5InitializePembukuanFrame_();
+        if(m5EmbeddedFrameReady){
+          if(!m5AdmSessionReady||m5InitializedSessionKey!==activeSessionKey) m5InitializePembukuanFrame_(activeSessionKey);
+        }else{
+          m5WaitForEmbeddedFrameReady_(15000).then(ready=>{
+            if(ready&&m5CurrentSessionKey_()===activeSessionKey&&!m5AdmSessionReady)m5InitializePembukuanFrame_(activeSessionKey);
+          });
+        }
       }catch(err){
         m5AdmSessionReady=false;setPembukuanSubnavEnabled_(false);
         if(badge)badge.textContent='Gagal membuka Pembukuan';
@@ -7673,6 +7763,12 @@
         fetchInitialDataFromGAS(() => {
           applyDashboardDataToUI(username, userRole);
         });
+      }
+
+      // Panaskan iframe + sesi/API Pembukuan sesudah login tanpa menunggu
+      // pengguna membuka menu. Proses berjalan tersembunyi dan tidak memblokir ADM.
+      if (!isAERole(userRole) && localStorage.getItem('resto_session_token')) {
+        m5SchedulePembukuanPreload_();
       }
     }
 
@@ -9836,6 +9932,12 @@
       localStorage.removeItem('resto_user_name');
       localStorage.removeItem('resto_session_token');
       localStorage.removeItem('resto_cached_data');
+      m5AdmSessionReady=false;
+      m5InitializedSessionKey='';
+      m5PreloadSessionKey='';
+      m5PreloadPromise=null;
+      m5PendingModulePage='';
+      setPembukuanSubnavEnabled_(false);
       
       appSection.style.display = 'none';
       loginSection.style.display = 'flex';
