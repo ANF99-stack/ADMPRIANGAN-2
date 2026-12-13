@@ -2401,7 +2401,19 @@
                 </div>
               </div>
               <label>Entitas<select id="profit-filter-entity" onchange="saveProfitFilterState();renderMasterProfit()"><option value="">Semua Entitas</option></select></label>
-              <label class="profit-search">Cari resto / kode<input id="profit-filter-search" type="search" placeholder="Ketik nama resto atau kode…" oninput="saveProfitFilterState();renderMasterProfit()"></label>
+              <div class="profit-filter-field">
+                <span class="profit-filter-label">Pilih Resto <small style="font-size:.62rem;color:#94a3b8;font-weight:700">Bisa pilih lebih dari 5 resto</small></span>
+                <div class="profit-month-picker" id="profit-resto-picker">
+                  <button type="button" id="profit-resto-toggle" class="profit-month-toggle" aria-expanded="false" aria-controls="profit-resto-options" onclick="toggleProfitRestoPicker(event)"><span id="profit-resto-summary">Semua Resto</span><i class="fa-solid fa-chevron-down"></i></button>
+                  <div id="profit-resto-options" class="profit-month-options" hidden>
+                    <div class="profit-month-options-head"><span id="profit-resto-count">0 resto dipilih</span><button type="button" onclick="clearProfitRestos()">Semua resto</button></div>
+                    <input id="profit-resto-search" type="search" placeholder="Cari nama / kode resto…" oninput="renderProfitRestoOptions()" aria-label="Cari resto" style="width:100%;margin:7px 0;padding:9px 10px;border:1px solid #e2e8f0;border-radius:9px">
+                    <div id="profit-resto-options-list"></div>
+                    <div class="profit-month-options-foot"><button type="button" onclick="closeProfitRestoPicker()">Selesai</button></div>
+                  </div>
+                </div>
+              </div>
+              <label class="profit-search">Cari data<input id="profit-filter-search" type="search" placeholder="Cari kata kunci pada data…" oninput="saveProfitFilterState();renderMasterProfit()"></label>
             </div>
             <div class="profit-kpis">
               <article><span><i class="fa-solid fa-store"></i> Total Resto</span><strong id="profit-kpi-resto">—</strong><small>Dalam filter aktif</small></article>
@@ -3126,7 +3138,7 @@
 #page-spv-laporan-profit .profit-refresh{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:12px 17px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-size:.78rem;font-weight:850;box-shadow:0 8px 20px rgba(127,29,29,.28);cursor:pointer;transition:transform .2s,filter .2s,opacity .2s}
 #page-spv-laporan-profit .profit-refresh:hover{transform:translateY(-2px);filter:brightness(1.08)}
 #page-spv-laporan-profit .profit-refresh:disabled{opacity:.65;cursor:wait;transform:none}
-#page-spv-laporan-profit .profit-filter-card{display:grid;grid-template-columns:repeat(3,minmax(150px,.8fr)) minmax(240px,1.5fr);gap:14px;align-items:end;padding:18px;background:#fff;border:1px solid #e5eaf2;border-radius:19px;box-shadow:0 5px 20px rgba(15,23,42,.035)}
+#page-spv-laporan-profit .profit-filter-card{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:14px;align-items:end;padding:18px;background:#fff;border:1px solid #e5eaf2;border-radius:19px;box-shadow:0 5px 20px rgba(15,23,42,.035)}
 #page-spv-laporan-profit .profit-filter-card label{display:flex;flex-direction:column;gap:7px;color:#64748b;font-size:.7rem;font-weight:850;letter-spacing:.025em;min-width:0}
 #page-spv-laporan-profit .profit-filter-card select,#page-spv-laporan-profit .profit-filter-card input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #dbe3ef;border-radius:11px;background:#f8fafc;color:#1e293b;font-size:.78rem;font-weight:650;outline:none;transition:border-color .2s,box-shadow .2s}
 #page-spv-laporan-profit .profit-filter-card select:focus,#page-spv-laporan-profit .profit-filter-card input:focus{border-color:#ef4444;background:#fff;box-shadow:0 0 0 3px rgba(239,68,68,.10)}
@@ -3167,12 +3179,14 @@
 #page-spv-laporan-profit .profit-month-options[hidden]{display:none}
 #page-spv-laporan-profit .profit-month-options-head,#page-spv-laporan-profit .profit-month-options-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 9px;color:#64748b;font-size:.66rem;font-weight:850}
 #page-spv-laporan-profit .profit-month-options-head button,#page-spv-laporan-profit .profit-month-options-foot button{border:0;background:#fff1f2;color:#dc2626;border-radius:8px;padding:6px 9px;font-size:.65rem;font-weight:850;cursor:pointer}
-#page-spv-laporan-profit .profit-month-options-foot{border-top:1px solid #edf1f7;margin-top:6px;padding:9px 2px 2px}
+#page-spv-laporan-profit .profit-month-options-foot{border-top:1px solid #edf1f7;margin-top:6px;padding:9px 2px 2px;display:flex;justify-content:flex-end}
+#page-spv-laporan-profit #profit-resto-options-list{max-height:260px;overflow:auto}
+#page-spv-laporan-profit #profit-resto-options-list .profit-month-option span{overflow-wrap:anywhere}
 #page-spv-laporan-profit .profit-month-option{display:flex;flex-direction:row!important;align-items:center;gap:9px;padding:8px 7px;border-radius:8px;color:#334155!important;font-size:.74rem!important;font-weight:750!important;letter-spacing:0!important;cursor:pointer}
 #page-spv-laporan-profit .profit-month-option:hover{background:#f8fafc}
 #page-spv-laporan-profit .profit-month-option input[type="checkbox"]{width:16px!important;min-width:16px;min-height:16px!important;height:16px;margin:0;padding:0;accent-color:#dc2626}
 #page-spv-laporan-profit .profit-kpis article>span{min-height:30px}
-@media(max-width:1050px){#page-spv-laporan-profit .profit-filter-card{grid-template-columns:repeat(2,minmax(0,1fr))}#page-spv-laporan-profit .profit-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1250px){#page-spv-laporan-profit .profit-filter-card{grid-template-columns:repeat(3,minmax(0,1fr))}}\n@media(max-width:1050px){#page-spv-laporan-profit .profit-filter-card{grid-template-columns:repeat(2,minmax(0,1fr))}#page-spv-laporan-profit .profit-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#page-spv-laporan-profit{padding:10px!important}#page-spv-laporan-profit .profit-page-shell{gap:12px}#page-spv-laporan-profit .profit-hero{align-items:flex-start;flex-direction:column;padding:20px;border-radius:18px;gap:18px}#page-spv-laporan-profit .profit-hero h2{font-size:1.45rem}#page-spv-laporan-profit .profit-hero p{font-size:.78rem}#page-spv-laporan-profit .profit-refresh{width:100%}#page-spv-laporan-profit .profit-live{font-size:.68rem}#page-spv-laporan-profit .profit-live small{padding-left:0;border-left:0;width:100%}#page-spv-laporan-profit .profit-filter-card{grid-template-columns:1fr;padding:13px;border-radius:15px;gap:11px}#page-spv-laporan-profit .profit-kpis{gap:10px}#page-spv-laporan-profit .profit-kpis article{padding:13px;border-radius:14px}#page-spv-laporan-profit .profit-kpis article>span{font-size:.64rem;gap:6px}#page-spv-laporan-profit .profit-kpis article>span i{width:26px;height:26px}#page-spv-laporan-profit .profit-kpis article>strong{font-size:1rem;margin:11px 0 5px}#page-spv-laporan-profit .profit-kpis article>small{font-size:.59rem}#page-spv-laporan-profit .profit-data-card{border-radius:15px}#page-spv-laporan-profit .profit-tabs{padding:11px;gap:6px}#page-spv-laporan-profit .profit-tabs button{flex:1;padding:9px 7px;font-size:.62rem}#page-spv-laporan-profit .profit-table-head{padding:15px 13px 12px}#page-spv-laporan-profit .profit-table-head h3{font-size:.9rem}#page-spv-laporan-profit .profit-table-wrap{max-height:60vh}#page-spv-laporan-profit .profit-empty{min-height:190px;padding:22px}}
 
 </style>
@@ -11256,6 +11270,7 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
     let activeProfitSheet = 'OMSET BGHL';
     // Kosong berarti semua bulan; pilihan bulan tidak dibatasi.
     let selectedProfitMonths = [];
+    let selectedProfitRestos = [];
     let masterProfitLoading = false;
 
     function requestMasterProfitJsonp(url, action = 'all') {
@@ -11314,14 +11329,15 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
           year: document.getElementById('profit-filter-year')?.value || '',
           entity: document.getElementById('profit-filter-entity')?.value || '',
           search: document.getElementById('profit-filter-search')?.value || '',
-          months: selectedProfitMonths
+          months: selectedProfitMonths,
+          restos: selectedProfitRestos
         }));
       } catch (_) {}
     }
     function restoreProfitFilterState() {
       let saved = null;
       try { saved = JSON.parse(sessionStorage.getItem(getProfitFilterStorageKey()) || 'null'); } catch (_) {}
-      if (!saved) { selectedProfitMonths = []; return; }
+      if (!saved) { selectedProfitMonths = []; selectedProfitRestos = []; return; }
       const year = document.getElementById('profit-filter-year');
       const entity = document.getElementById('profit-filter-entity');
       const search = document.getElementById('profit-filter-search');
@@ -11329,7 +11345,9 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
       if (entity && [...entity.options].some(o => o.value === String(saved.entity || ''))) entity.value = String(saved.entity || '');
       if (search) search.value = String(saved.search || '');
       selectedProfitMonths = Array.isArray(saved.months) ? saved.months.map(String) : [];
+      selectedProfitRestos = Array.isArray(saved.restos) ? saved.restos.map(String) : [];
       populateProfitMonthOptions();
+      populateProfitRestoOptions();
       saveProfitFilterState();
     }
 
@@ -11477,6 +11495,7 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
       fill('profit-filter-year', rows.map(r => profitRowValue(r, 'year')), 'Semua Tahun');
       fill('profit-filter-entity', rows.map(r => profitRowValue(r, 'entity')), 'Semua Entitas');
       populateProfitMonthOptions();
+      populateProfitRestoOptions();
     }
 
     function populateProfitMonthOptions() {
@@ -11554,7 +11573,95 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
       document.addEventListener('click', event => {
         const picker = document.getElementById('profit-month-picker');
         if (picker && !picker.contains(event.target)) closeProfitMonthPicker();
+        const restoPicker = document.getElementById('profit-resto-picker');
+        if (restoPicker && !restoPicker.contains(event.target)) closeProfitRestoPicker();
       });
+    }
+
+    function profitRestoKey(row) {
+      const code = String(profitRowValue(row, 'code') || '').trim();
+      const resto = String(profitRowValue(row, 'resto') || '').trim();
+      return code ? 'K:' + code : (resto ? 'R:' + resto : '');
+    }
+
+    function profitRestoLabel(row) {
+      const resto = String(profitRowValue(row, 'resto') || '').trim();
+      const code = String(profitRowValue(row, 'code') || '').trim();
+      return resto ? (code ? resto + ' · ' + code : resto) : (code || 'Resto tanpa nama');
+    }
+
+    function populateProfitRestoOptions() {
+      const rows = profitAllRows();
+      const byKey = new Map();
+      rows.forEach(row => {
+        const key = profitRestoKey(row);
+        if (key && !byKey.has(key)) byKey.set(key, {key, label: profitRestoLabel(row)});
+      });
+      window.profitRestoOptionData = [...byKey.values()].sort((a,b) => a.label.localeCompare(b.label, 'id'));
+      const valid = new Set(window.profitRestoOptionData.map(x => x.key));
+      selectedProfitRestos = selectedProfitRestos.filter(key => valid.has(key));
+      renderProfitRestoOptions();
+      updateProfitRestoSummary();
+    }
+
+    function renderProfitRestoOptions() {
+      const list = document.getElementById('profit-resto-options-list');
+      if (!list) return;
+      const q = (document.getElementById('profit-resto-search')?.value || '').trim().toLowerCase();
+      const options = (window.profitRestoOptionData || []).filter(item => !q || item.label.toLowerCase().includes(q) || item.key.toLowerCase().includes(q));
+      if (!options.length) {
+        list.innerHTML = '<div style="padding:12px 6px;color:#94a3b8;font-size:.72rem">Resto tidak ditemukan.</div>';
+        return;
+      }
+      list.innerHTML = options.map(item => {
+        const checked = selectedProfitRestos.includes(item.key) ? ' checked' : '';
+        return '<label class="profit-month-option"><input type="checkbox" value="' + profitEscapeHtml(item.key) + '"' + checked + ' onchange="setProfitRestoChoice(this.value,this.checked)"><span>' + profitEscapeHtml(item.label) + '</span></label>';
+      }).join('');
+    }
+
+    function updateProfitRestoSummary() {
+      const summary = document.getElementById('profit-resto-summary');
+      const count = document.getElementById('profit-resto-count');
+      const total = selectedProfitRestos.length;
+      if (summary) summary.textContent = total ? total.toLocaleString('id-ID') + ' resto dipilih' : 'Semua Resto';
+      if (count) count.textContent = total.toLocaleString('id-ID') + ' resto dipilih';
+    }
+
+    function toggleProfitRestoPicker(event) {
+      if (event) event.stopPropagation();
+      const panel = document.getElementById('profit-resto-options');
+      const button = document.getElementById('profit-resto-toggle');
+      if (!panel || !button) return;
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      if (opening) renderProfitRestoOptions();
+    }
+
+    function closeProfitRestoPicker() {
+      const panel = document.getElementById('profit-resto-options');
+      const button = document.getElementById('profit-resto-toggle');
+      if (panel) panel.hidden = true;
+      if (button) button.setAttribute('aria-expanded', 'false');
+    }
+
+    function clearProfitRestos() {
+      selectedProfitRestos = [];
+      renderProfitRestoOptions();
+      updateProfitRestoSummary();
+      saveProfitFilterState();
+      renderMasterProfit();
+    }
+
+    function setProfitRestoChoice(key, checked) {
+      if (checked) {
+        if (!selectedProfitRestos.includes(key)) selectedProfitRestos.push(key);
+      } else {
+        selectedProfitRestos = selectedProfitRestos.filter(item => item !== key);
+      }
+      updateProfitRestoSummary();
+      saveProfitFilterState();
+      renderMasterProfit();
     }
 
     function getFilteredProfitRows() {
@@ -11567,7 +11674,9 @@ if (typeof window.handleSaveCheckinKasirSchedules !== 'function') {
         const rowMonth = profitRowValue(r, 'month');
         const rowEntity = profitRowValue(r, 'entity');
         const monthOk = !selectedProfitMonths.length || !rowMonth || selectedProfitMonths.includes(String(rowMonth));
-        return (!y || !rowYear || String(rowYear) === y) && monthOk && (!e || !rowEntity || String(rowEntity) === e) && (!q || Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+        const restoKey = profitRestoKey(r);
+        const restoOk = !selectedProfitRestos.length || selectedProfitRestos.includes(restoKey);
+        return (!y || !rowYear || String(rowYear) === y) && monthOk && (!e || !rowEntity || String(rowEntity) === e) && restoOk && (!q || Object.values(r).some(v => String(v).toLowerCase().includes(q)));
       });
     }
 
