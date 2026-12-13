@@ -5768,6 +5768,25 @@
       if(!Array.isArray(raw))raw=String(raw||'').split(/[;,|\\r\\n]+/);
       return [...new Set(raw.map(v=>formatRestoName(v)).filter(Boolean))];
     }
+    // Identitas SPV aktif: cocokkan username, nama akun, dan profil SPV.
+    // Ini diperlukan karena kolom SPV pada sheet OMSET NGEUMI berisi nama,
+    // sedangkan coverage master dapat tersimpan menggunakan username.
+    function getOmsetAreaCurrentSpvIdentity(){
+      const username=String(localStorage.getItem('resto_current_user')||'').trim();
+      const profiles=globalDashboardData?.spvLinksIndividual||{};
+      const profile=profiles[username]||profiles[username.toLowerCase()]||
+        Object.entries(profiles).find(([key])=>String(key).trim().toLowerCase()===username.toLowerCase())?.[1]||{};
+      const users=Array.isArray(globalDashboardData?.usersList)?globalDashboardData.usersList:[];
+      const user=users.find(u=>String(u.username||u.user_id||u.id||'').trim().toLowerCase()===username.toLowerCase())||{};
+      const values=[
+        username,user.name,user.full_name,user.nama,
+        profile.name,profile.spv_name,profile.spvName,profile.nama,profile.nama_spv
+      ];
+      const normalize=value=>String(value||'').normalize('NFKD')
+        .replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
+        .replace(/[^a-z0-9]+/g,' ').replace(/\\s+/g,' ').trim();
+      return new Set(values.map(normalize).filter(Boolean));
+    }
     function getFilteredOmsetArea(){
       const role=String(localStorage.getItem('resto_user_role')||'').trim().toLowerCase();
       const isAdmin=role==='admin';
@@ -5775,10 +5794,20 @@
       const spv=document.getElementById('oa-spv')?.value||'ALL';
       const q=(document.getElementById('oa-search')?.value||'').trim().toLowerCase();
       const coverage=role==='supervisor'?new Set(getOmsetAreaCurrentSpvCoverage().map(v=>v.toLowerCase())):null;
+      const spvIdentity=role==='supervisor'&&omsetAreaSourceSheet==='OMSET NGEUMI'
+        ?getOmsetAreaCurrentSpvIdentity():null;
+      const normalizeSpv=value=>String(value||'').normalize('NFKD')
+        .replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
+        .replace(/[^a-z0-9]+/g,' ').replace(/\\s+/g,' ').trim();
       return omsetAreaRows.filter(r=>{
         if(coverage){
           const outlet=formatRestoName(r.outlet||r.namaResto||r.resto||'').toLowerCase();
-          if(!outlet||!coverage.has(outlet))return false;
+          const outletCovered=!!outlet&&coverage.has(outlet);
+          // Untuk OMSET NGEUMI, kolom SPV menjadi sumber coverage tambahan.
+          // Akses tetap dibatasi ke baris yang nama SPV-nya cocok dengan akun aktif.
+          const rowSpv=normalizeSpv(r.spv);
+          const assignedToCurrentSpv=!!rowSpv&&spvIdentity?.has(rowSpv);
+          if(!outletCovered&&!assignedToCurrentSpv)return false;
         }
         return (zone==='ALL'||r.zone===zone)&&
           (isAdmin?(spv==='ALL'||r.spv===spv):true)&&
