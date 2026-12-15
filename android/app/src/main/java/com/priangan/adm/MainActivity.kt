@@ -46,6 +46,9 @@ class MainActivity : Activity() {
         webView.settings.domStorageEnabled = true
         webView.settings.allowFileAccess = false
 
+// Selalu mengambil konten terbaru dari server
+webView.settings.cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
+
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = WebChromeClient()
 
