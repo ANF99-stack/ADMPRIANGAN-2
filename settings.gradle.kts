@@ -16,4 +16,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ADMPRIANGAN2"
+
 include(":app")
+project(":app").projectDir = file("android/app")
