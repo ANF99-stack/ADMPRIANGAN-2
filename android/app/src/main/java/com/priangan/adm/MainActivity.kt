@@ -30,7 +30,7 @@ class MainActivity : Activity() {
         private const val TAG = "ADM_PRIANGAN_STARTUP"
         private const val REQUEST_CAMERA = 101
         private const val REQUEST_LOCATION = 102
-        private const val APP_URL = "https://anf99-stack.github.io/ADMPRIANGAN-2/"
+        private const val APP_URL = "https://anf99-stack.github.io/ADMPRIANGAN-2/apk-test/"
     }
 
     private fun enableFullScreen() {
@@ -82,6 +82,7 @@ class MainActivity : Activity() {
             allowFileAccess = false
             cacheMode = WebSettings.LOAD_DEFAULT
             setGeolocationEnabled(true)
+            mediaPlaybackRequiresUserGesture = false
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(false)
         }
