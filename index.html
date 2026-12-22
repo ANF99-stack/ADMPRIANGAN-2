@@ -1861,6 +1861,36 @@
     .app-copyright-rights{color:#a1aab8}
     @media(max-width:600px){.app-copyright-footer{padding:15px 16px 20px;gap:4px;font-size:.65rem}}
   </style>
+<style id="oa-monochrome-dashboard-v18">
+/* MONOCHROME OMSET DASHBOARD V18: netral, kecuali warna zona dan grafik Pencapaian per SPV */
+.oa-wrap{color:#27272a!important}
+.oa-wrap .oa-title,.oa-wrap .oa-kpi-value,.oa-wrap .oa-card-title,.oa-wrap .oa-ae-card-name,.oa-wrap .oa-ae-card-total,.oa-wrap .oa-target-achievement-percent,.oa-wrap .oa-target-achievement-metric b,.oa-wrap .oa-rank-name{color:#27272a!important}
+.oa-wrap .oa-card-title i,.oa-wrap .oa-kpi-label i,.oa-wrap .oa-ae-card-icon,.oa-wrap .oa-bottom-outlet-card .oa-card-title,.oa-wrap .oa-bottom-outlet-card .oa-card-title i{color:#52525b!important}
+.oa-wrap .oa-filter,.oa-wrap .oa-card,.oa-wrap .oa-kpi,.oa-wrap .oa-ae-card,.oa-wrap .oa-target-achievement-card{background:#fff!important;border-color:#e4e4e7!important;box-shadow:0 4px 14px rgba(24,24,27,.035)!important}
+.oa-wrap .oa-kpi:before,.oa-wrap .oa-ae-card:before,.oa-wrap .oa-ae-card:nth-child(2):before{background:#a1a1aa!important}
+.oa-wrap .oa-ae-card-icon,.oa-wrap .oa-target-achievement-metric,.oa-wrap .oa-rank-num{background:#f4f4f5!important;color:#52525b!important;border-color:#e4e4e7!important}
+.oa-wrap .oa-ae-card-total,.oa-wrap .oa-target-achievement-percent,.oa-wrap .oa-target-achievement-metric b{color:#3f3f46!important}
+.oa-wrap .oa-track,.oa-wrap .oa-ae-card-track,.oa-wrap .oa-target-achievement-track,.oa-wrap .oa-top5-insight-track{background:#e4e4e7!important}
+.oa-wrap .oa-track span,.oa-wrap .oa-ae-card-track span,.oa-wrap .oa-target-achievement-track span,.oa-wrap .oa-top5-insight-track span{background:#71717a!important}
+.oa-wrap .oa-top5-insight{background:#fafafa!important;border-color:#e4e4e7!important}
+.oa-wrap .oa-top5-insight-head,.oa-wrap .oa-top5-insight-head i,.oa-wrap .oa-top5-insight-grid b,.oa-wrap .oa-top5-insight-grid small{color:#52525b!important}
+.oa-wrap .oa-top5-insight-grid>div{background:#fff!important;border-color:#e4e4e7!important}
+.oa-wrap .oa-rank-row{border-color:#e4e4e7!important}
+.oa-wrap .oa-btn,.oa-wrap .oa-table-tools input,.oa-wrap .oa-field input,.oa-wrap .oa-field select{background:#fff!important;color:#3f3f46!important;border-color:#d4d4d8!important}
+.oa-wrap .oa-btn.primary,.oa-wrap .oa-btn.export{background:#f4f4f5!important;color:#3f3f46!important;border:1px solid #d4d4d8!important}
+.oa-wrap .oa-table th{background:#f4f4f5!important;color:#3f3f46!important}
+.oa-wrap .oa-table td{color:#3f3f46!important}
+.oa-wrap .oa-table tbody tr:hover,.oa-wrap .oa-table tbody tr:nth-child(even){background:#fafafa!important}
+/* Komposisi zona dan badge zona tetap memakai warna status aslinya. */
+.oa-wrap #oa-zone-chart .oa-zone-green{background:#16a34a!important}
+.oa-wrap #oa-zone-chart .oa-zone-yellow{background:#f59e0b!important}
+.oa-wrap #oa-zone-chart .oa-zone-red{background:#ef4444!important}
+.oa-wrap .oa-green{background:#dcfce7!important;color:#15803d!important}
+.oa-wrap .oa-yellow{background:#fef3c7!important;color:#92400e!important}
+.oa-wrap .oa-red{background:#fee2e2!important;color:#b91c1c!important}
+/* Jangan mengubah warna elemen SVG/donut pada kartu Pencapaian per SPV. */
+</style>
+
 </head>
 <body>
   <div id="session-restore-screen" role="status" aria-live="polite">
@@ -5934,7 +5964,7 @@
       // Grafik zona: batang proporsional dengan label yang ringkas dan konsisten.
       const zones=['GREEN','YELLOW','RED'],colors={GREEN:'#16a34a',YELLOW:'#f59e0b',RED:'#ef4444'};
       const counts=zones.map(z=>({z,n:rows.filter(r=>r.zone===z).length}));
-      document.getElementById('oa-zone-chart').innerHTML=counts.map(x=>`<div class="oa-zone-row"><b>${x.z} ZONE</b><div class="oa-track"><span style="width:${rows.length?x.n/rows.length*100:0}%;background:${colors[x.z]}"></span></div><strong>${x.n}</strong></div>`).join('')+`<div class="oa-muted" style="margin-top:14px">${rows.length} outlet · dihitung sesuai filter</div>`;
+      document.getElementById('oa-zone-chart').innerHTML=counts.map(x=>`<div class="oa-zone-row"><b>${x.z} ZONE</b><div class="oa-track"><span class="oa-zone-bar oa-zone-${x.z.toLowerCase()}" style="width:${rows.length?x.n/rows.length*100:0}%"></span></div><strong>${x.n}</strong></div>`).join('')+`<div class="oa-muted" style="margin-top:14px">${rows.length} outlet · dihitung sesuai filter</div>`;
 
       // Pencapaian SPV ditampilkan sebagai diagram donat berbasis kontribusi omset.
       const spvGroups={};rows.forEach(r=>{const k=r.spv||'Tanpa SPV';if(!spvGroups[k])spvGroups[k]={omset:0,n:0};spvGroups[k].omset+=r.omset;spvGroups[k].n++;});
@@ -5973,7 +6003,7 @@
       document.getElementById('oa-table-count').textContent=`${rows.length} outlet`;
       const avg = key => rows.length ? rows.reduce((total, r) => total + (Number(r[key]) || 0), 0) / rows.length : 0;
       const avgOmsetTable = avg('omset'), avgDailyOmsetTable = avg('avgOmsetPerResto'), avgTargetTable = avg('target'), avgExpTable = avg('exp'), avgAchievementTable = avg('achievement');
-      document.getElementById('oa-table').innerHTML=`<table class="oa-table"><thead><tr>${cols.map(c=>`<th onclick="sortOmsetArea('${c[0]}')">${c[1]} ↕</th>`).join('')}</tr></thead><tbody>${visible.map((r,i)=>`<tr><td>${oaEsc(r.no||((omsetAreaPage-1)*pageSize+i+1))}</td><td><b>${oaEsc(r.outlet||'-')}</b></td><td>${oaMoney(r.omset)}</td><td>${oaMoney(r.avgOmsetPerResto)}</td><td>${oaMoney(r.target)}</td><td>${oaEsc(r.expDisplay||((r.exp||0).toLocaleString('id-ID')+'%'))}</td><td>${oaEsc(r.achievementDisplay||((r.achievement||0).toLocaleString('id-ID')+'%'))}</td><td>${oaBadge(r.zone)}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px">Tidak ada data yang sesuai filter.</td></tr>'}</tbody></table>`;
+      document.getElementById('oa-table').innerHTML=`<table class="oa-table"><thead><tr>${cols.map(c=>`<th onclick="sortOmsetArea('${c[0]}')">${c[1]} ↕</th>`).join('')}</tr></thead><tbody>${visible.map((r,i)=>`<tr><td>${(omsetAreaPage-1)*pageSize+i+1}</td><td><b>${oaEsc(r.outlet||'-')}</b></td><td>${oaMoney(r.omset)}</td><td>${oaMoney(r.avgOmsetPerResto)}</td><td>${oaMoney(r.target)}</td><td>${oaEsc(r.expDisplay||((r.exp||0).toLocaleString('id-ID')+'%'))}</td><td>${oaEsc(r.achievementDisplay||((r.achievement||0).toLocaleString('id-ID')+'%'))}</td><td>${oaBadge(r.zone)}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px">Tidak ada data yang sesuai filter.</td></tr>'}</tbody></table>`;
       document.getElementById('oa-page-info').textContent=`Menampilkan ${rows.length?((omsetAreaPage-1)*pageSize+1):0}–${Math.min(omsetAreaPage*pageSize,rows.length)} dari ${rows.length} outlet · Halaman ${omsetAreaPage}/${totalPages}`;
     }
     function sortOmsetArea(key){if(omsetAreaSort.key===key)omsetAreaSort.dir*=-1;else omsetAreaSort={key,dir:1};omsetAreaPage=1;renderOmsetArea();}
