@@ -5238,16 +5238,53 @@
 
     const operasionalDerivedCache = new WeakMap();
 
+    // Membaca timestamp check-in dari beberapa bentuk payload GAS/cache.
+    function parseCheckinTimestampMs(value) {
+      if (value === null || value === undefined || value === '') return 0;
+      if (value instanceof Date) return Number.isFinite(value.getTime()) ? value.getTime() : 0;
+      if (typeof value === 'number' || /^\d+(?:\.\d+)?$/.test(String(value).trim())) {
+        let n = Number(value);
+        if (!Number.isFinite(n) || n <= 0) return 0;
+        if (n < 1e12) n *= 1000; // Unix seconds -> milliseconds
+        return n;
+      }
+      const parsed = Date.parse(String(value).trim());
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function parseCheckinDateTimeFallback(record) {
+      const candidates = [record?.dateTime, record?.tanggalWaktu, record?.tanggal_waktu,
+        record?.datetime, record?.createdAt, record?.created_at, record?.tanggal, record?.date];
+      for (const candidate of candidates) {
+        if (candidate === null || candidate === undefined || candidate === '') continue;
+        const raw = String(candidate).trim();
+        // Format Indonesia dd/MM/yyyy atau dd-MM-yyyy, dengan jam opsional (WIB).
+        const idMatch = raw.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (idMatch) {
+          const [, dd, mm, yyyy, hh='00', mi='00', ss='00'] = idMatch;
+          return Date.UTC(+yyyy, +mm-1, +dd, +hh, +mi, +ss) - 7*60*60*1000;
+        }
+        // Format yyyy-MM-dd, dengan jam opsional. Tanpa zona dianggap WIB.
+        const isoMatch = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (isoMatch) {
+          const [, yyyy, mm, dd, hh='00', mi='00', ss='00'] = isoMatch;
+          return Date.UTC(+yyyy, +mm-1, +dd, +hh, +mi, +ss) - 7*60*60*1000;
+        }
+        const direct = parseCheckinTimestampMs(candidate);
+        if (direct) return direct;
+      }
+      return 0;
+    }
+
     // Tanggal operasional untuk resto 24 jam: Shift 1 setelah 23:00 masuk hari berikutnya.
-    // Fungsi ini juga menangani riwayat lama yang timestamp-nya masih tanggal aktual,
-    // tanpa mengubah/menghapus record asli di spreadsheet atau cache.
+    // Mendukung timestamp numerik maupun dateTime teks dari GAS/cache lama.
     function getRecordOperationalInfo(record) {
       if (!record || typeof record !== 'object') return { ymd: '', date: '', time: '', display: record?.dateTime || '-' };
-      const actualMs = Number(record.actualTimestampMs);
-      const savedMs = Number(record.timestampMs);
-      const sourceMs = Number.isFinite(actualMs) && actualMs > 0 ? actualMs : savedMs;
-      if (!Number.isFinite(sourceMs) || sourceMs <= 0) {
-        const raw = String(record.dateTime || record.tanggalWaktu || '');
+      const actualMs = parseCheckinTimestampMs(record.actualTimestampMs || record.actual_timestamp_ms);
+      const savedMs = parseCheckinTimestampMs(record.timestampMs || record.timestamp_ms || record.timestamp || record.createdAt || record.created_at);
+      const sourceMs = actualMs || savedMs || parseCheckinDateTimeFallback(record);
+      if (!sourceMs) {
+        const raw = String(record.dateTime || record.tanggalWaktu || record.tanggal_waktu || record.tanggal || record.date || '');
         return { ymd: '', date: '', time: '', display: raw || '-' };
       }
       const parts = new Intl.DateTimeFormat('en-CA', {
@@ -5256,21 +5293,15 @@
       }).formatToParts(new Date(sourceMs));
       const get = type => parts.find(p=>p.type===type)?.value || '';
       let y = Number(get('year')), m = Number(get('month')), d = Number(get('day'));
-      const hour = Number(get('hour')), minute = Number(get('minute')), second = Number(get('second'));
+      const hour = Number(get('hour'));
       const shift = String(record.shifting || record.shiftingName || '').trim().toUpperCase().replace(/\s+/g, ' ');
       const restoName = formatRestoName(record.restoName || record.resto || record.cabang || '');
       const timingMap = typeof getRestoMaxCheckinMap === 'function' ? getRestoMaxCheckinMap() : {};
       const timing = timingMap[restoName] || {};
       const timingType = String(timing.type || timing.tipe || timing.jenis || '').toLowerCase().replace(/[ _-]/g, '');
       const is24Jam = String(record.restoType || '').toLowerCase().replace(/[ _-]/g, '').includes('24jam') || ['24jam','24hour','24hours'].includes(timingType);
-      const after2300 = hour >= 23;
-      // Aturan operasional: semua check-in SHIFT 1 pada resto 24 jam
-      // setelah pukul 23:00 masuk ke tanggal operasional berikutnya, termasuk
-      // data yang ditampilkan di Groming Kasir maupun Groming Karesto/Kshift.
-      // Jika actualTimestampMs tidak tersedia, timestampMs dari GAS/sheet sudah
-      // merepresentasikan tanggal operasional: jangan geser dua kali.
-      // Jam tetap memakai waktu aktual; hanya tanggal rekap yang digeser.
-      if (is24Jam && shift === 'SHIFT 1' && after2300 && Number.isFinite(actualMs) && actualMs > 0) {
+      // Hanya geser bila timestamp aktual tersedia agar tanggal operasional dari sheet tidak bergeser dua kali.
+      if (is24Jam && shift === 'SHIFT 1' && hour >= 23 && actualMs) {
         const next = new Date(Date.UTC(y, m - 1, d + 1));
         y = next.getUTCFullYear(); m = next.getUTCMonth() + 1; d = next.getUTCDate();
       }
@@ -8765,9 +8796,9 @@
         // melakukan absensi melalui user/akun resto lain.
         const exactKey = `${nik}|${resto}|${info.date}`;
         const nikDateKey = `${nik}|${info.date}`;
-        const ts = Number(c.actualTimestampMs || c.timestampMs) || 0;
-        const exactTs = Number(map[exactKey]?.actualTimestampMs || map[exactKey]?.timestampMs) || 0;
-        const nikDateTs = Number(map[nikDateKey]?.actualTimestampMs || map[nikDateKey]?.timestampMs) || 0;
+        const ts = parseCheckinTimestampMs(c.actualTimestampMs || c.timestampMs || c.timestamp || c.dateTime || c.tanggalWaktu);
+        const exactTs = parseCheckinTimestampMs(map[exactKey]?.actualTimestampMs || map[exactKey]?.timestampMs || map[exactKey]?.timestamp || map[exactKey]?.dateTime || map[exactKey]?.tanggalWaktu);
+        const nikDateTs = parseCheckinTimestampMs(map[nikDateKey]?.actualTimestampMs || map[nikDateKey]?.timestampMs || map[nikDateKey]?.timestamp || map[nikDateKey]?.dateTime || map[nikDateKey]?.tanggalWaktu);
         if (!map[exactKey] || ts >= exactTs) map[exactKey] = c;
         if (!map[nikDateKey] || ts >= nikDateTs) map[nikDateKey] = c;
       });
@@ -8824,13 +8855,38 @@
           throw new Error(result?.message || 'Server tidak mengembalikan data terbaru.');
         }
 
-        globalDashboardData = result.data || {};
+        const freshData = result.data || {};
+        const previousData = globalDashboardData || {};
+        const freshCheckins = Array.isArray(freshData.checkinsList) ? freshData.checkinsList : [];
+        const previousCheckins = Array.isArray(previousData.checkinsList) ? previousData.checkinsList : [];
+        const knownIds = new Set(freshCheckins.map(item => String(item?.id || '')).filter(Boolean));
+        const preservedOlder = previousCheckins.filter(item => {
+          if (!item || typeof item !== 'object') return false;
+          const id = String(item.id || '');
+          if (id) return !knownIds.has(id);
+          const nik = String(item.nik || item.NIK || '').trim().toLowerCase();
+          const ymd = getRecordWIBInfo(item).ymd;
+          const resto = String(item.restoName || item.resto || item.cabang || '').trim().toLowerCase();
+          return !freshCheckins.some(fresh =>
+            String(fresh?.nik || fresh?.NIK || '').trim().toLowerCase() === nik &&
+            getRecordWIBInfo(fresh).ymd === ymd &&
+            String(fresh?.restoName || fresh?.resto || fresh?.cabang || '').trim().toLowerCase() === resto
+          );
+        });
+        freshData.checkinsList = freshCheckins.concat(preservedOlder);
+        const previousCursor = Number(previousData.checkinsHistoryBeforeRow);
+        const freshCursor = Number(freshData.checkinsHistoryBeforeRow || 1);
+        if (Number.isFinite(previousCursor) && previousCursor >= 1) {
+          freshData.checkinsHistoryBeforeRow = Math.min(freshCursor, previousCursor);
+        }
+
+        globalDashboardData = { ...previousData, ...freshData };
         if (!globalDashboardData.spvLinksMaster) globalDashboardData.spvLinksMaster = {};
         if (!globalDashboardData.spvLinksIndividual) globalDashboardData.spvLinksIndividual = {};
         if (!globalDashboardData.psdLinksMaster) globalDashboardData.psdLinksMaster = {};
         if (!globalDashboardData.checkinKasirLimits) globalDashboardData.checkinKasirLimits = {};
-        if (!globalDashboardData.checkinsList) globalDashboardData.checkinsList = [];
-        if (!globalDashboardData.karyawanList) globalDashboardData.karyawanList = [];
+        if (!Array.isArray(globalDashboardData.checkinsList)) globalDashboardData.checkinsList = [];
+        if (!Array.isArray(globalDashboardData.karyawanList)) globalDashboardData.karyawanList = [];
 
         localStorage.setItem('resto_checkin_feature_enabled', globalDashboardData.checkinEnabled ? 'true' : 'false');
         try {
@@ -8838,8 +8894,7 @@
           localStorage.setItem('resto_cached_data_at', String(Date.now()));
         } catch (e) {}
 
-        const monthFilter = monthSelector ? document.getElementById(monthSelector) : null;
-        if (monthFilter) monthFilter.value = getTodayYMD().slice(0, 7);
+        // Pertahankan bulan yang sedang dipilih pengguna ketika Refresh ditekan.
         renderFn();
       } catch (err) {
         console.error('Gagal refresh data Groming:', err);
