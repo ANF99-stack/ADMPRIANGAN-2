@@ -2165,8 +2165,8 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           <img src="photo_6188450216411862104_y.jpg" alt="Logo Priangan 2" loading="lazy" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=P+2&background=dc2626&color=fff';">
         </div>
         <h1>ADM PRIANGAN 2</h1>
-        <p>Portal Sistem Operasional Resto & Administrasi Area Priangan 2 (Tasik - Garut)</p>
-        <button class="btn-outline-banner" onclick="alert('Silahkan hubungi Admin Spv/Psd jika mengalami masalah login.')">Bantuan Akses?</button>
+        <p>Portal Sistem Operasional Resto & Administrasi Cabang (Tasik - Garut)</p>
+        <button class="btn-outline-banner" onclick="alert('Silahkan hubungi Admin Pusat jika mengalami masalah login.')">Bantuan Akses?</button>
       </div>
 
       <div class="center-action-badge">
@@ -3167,7 +3167,7 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           <div class="groming-kasir-toolbar gk-report-controls">
             <div class="groming-kasir-field gk-report-field">
               <label for="groming_karesto_month">BULAN</label>
-              <input type="month" id="groming_karesto_month" onchange="renderGromingKaRestoPage()">
+              <input type="month" id="groming_karesto_month" onchange="onGromingKaRestoMonthChange()">
             </div>
             <div class="groming-kasir-field gk-report-field">
               <label for="groming_karesto_resto">NAMA RESTO</label>
@@ -10025,7 +10025,9 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
     const gromingArchiveMonthLoads = new Set();
     const gromingArchiveMonthInFlight = new Set();
 
-    async function loadGromingKasirArchiveMonth(monthValue, forceReload = false) {
+    // Pembacaan arsip dipakai bersama oleh GROMING KASIR dan GROMING KARESTO & KSHIFT.
+    // Sumber arsip selalu mengikuti bulan yang sedang dipilih, sementara data database aktif tetap diprioritaskan.
+    async function loadGromingArchiveMonth(monthValue, forceReload = false) {
       const monthKey = String(monthValue || '').trim();
       if (!/^\d{4}-\d{2}$/.test(monthKey)) return;
       if (!forceReload && (gromingArchiveMonthLoads.has(monthKey) || gromingArchiveMonthInFlight.has(monthKey))) return;
@@ -10050,11 +10052,13 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           localStorage.setItem('resto_cached_data', JSON.stringify(globalDashboardData));
           localStorage.setItem('resto_cached_data_at', String(Date.now()));
         } catch (cacheError) { console.warn('Cache arsip Groming tidak dapat disimpan:', cacheError); }
-        const activeMonth = document.getElementById('groming_kasir_month')?.value;
-        if (activeMonth === monthKey) renderGromingKasirPage();
-        console.info(`[GROMING KASIR] Arsip ${monthKey}: ${archived.length} record.`);
+
+        // Render ulang halaman yang sedang menunjuk ke bulan arsip ini.
+        if (document.getElementById('groming_kasir_month')?.value === monthKey) renderGromingKasirPage();
+        if (document.getElementById('groming_karesto_month')?.value === monthKey) renderGromingKaRestoPage();
+        console.info(`[GROMING] Arsip ${monthKey}: ${archived.length} record.`);
       } catch (err) {
-        console.error('Gagal memuat arsip Groming Kasir:', err);
+        console.error(`Gagal memuat arsip Groming ${monthKey}:`, err);
         gromingArchiveMonthLoads.delete(monthKey);
       } finally {
         gromingArchiveMonthInFlight.delete(monthKey);
@@ -10064,7 +10068,13 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
     function onGromingKasirMonthChange() {
       const monthValue = document.getElementById('groming_kasir_month')?.value;
       renderGromingKasirPage();
-      loadGromingKasirArchiveMonth(monthValue, true);
+      loadGromingArchiveMonth(monthValue, true);
+    }
+
+    function onGromingKaRestoMonthChange() {
+      const monthValue = document.getElementById('groming_karesto_month')?.value;
+      renderGromingKaRestoPage();
+      loadGromingArchiveMonth(monthValue, true);
     }
 
     async function refreshGromingDataAndRender(renderFn, buttonSelector, monthSelector) {
@@ -10127,12 +10137,10 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           localStorage.setItem('resto_cached_data_at', String(Date.now()));
         } catch (e) {}
 
-        // Untuk GROMING KASIR, gabungkan arsip bulan terpilih sebelum render akhir.
-        if (renderFn === renderGromingKasirPage) {
-          const selectedMonth = document.getElementById('groming_kasir_month')?.value;
-          if (selectedMonth) await loadGromingKasirArchiveMonth(selectedMonth, true);
-        }
-        // Pertahankan bulan yang sedang dipilih pengguna ketika Refresh ditekan.
+        // Kedua halaman Groming selalu membaca ulang arsip sesuai bulan terpilih sebelum render akhir.
+        const selectedMonth = document.getElementById(monthSelector)?.value;
+        if (selectedMonth) await loadGromingArchiveMonth(selectedMonth, true);
+        // Pertahankan bulan dan filter resto yang sedang dipilih pengguna ketika Refresh ditekan.
         renderFn();
       } catch (err) {
         console.error('Gagal refresh data Groming:', err);
@@ -10176,7 +10184,7 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       const monthValue = monthEl.value;
       // Muat arsip sesuai bulan terpilih; tidak mengganggu render awal.
       if (!gromingArchiveMonthLoads.has(monthValue) && !gromingArchiveMonthInFlight.has(monthValue)) {
-        loadGromingKasirArchiveMonth(monthValue, false);
+        loadGromingArchiveMonth(monthValue, false);
       }
       const [year, month] = monthValue.split('-').map(Number);
       if (!year || !month) return;
@@ -10359,6 +10367,10 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
 
       if (!monthEl.value) monthEl.value = getTodayYMD().slice(0, 7);
       const monthValue = monthEl.value;
+      // Pastikan arsip untuk bulan terpilih diminta meski halaman KARESTO dibuka langsung.
+      if (!gromingArchiveMonthLoads.has(monthValue) && !gromingArchiveMonthInFlight.has(monthValue)) {
+        loadGromingArchiveMonth(monthValue, false);
+      }
       const [year, month] = monthValue.split('-').map(Number);
       if (!year || !month) return;
 
