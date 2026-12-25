@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Portal Dashboard & Administrasi Resto - ADM Priangan 2</title>
-  <meta name="description" content="Portal Sistem Operasional Resto & Administrasi ADM Priangan 2">
+  <meta name="description" content="Portal Sistem Operasional Resto & Administrasi Cabang ADM Priangan 2">
   <meta property="og:title" content="Portal Dashboard & Administrasi Resto - ADM Priangan 2">
   <meta property="og:description" content="Portal Sistem Operasional Resto & Administrasi Cabang ADM Priangan 2">
 
@@ -1177,6 +1177,114 @@
     .gk-legend-black{color:#111827}.gk-legend-red{color:#dc2626}.gk-legend-blue{color:#2563eb}
     .gk-empty{padding:30px!important;text-align:center;color:var(--text-muted);font-weight:700}
 
+    /* KARESTO & KSHIFT — compact report header and filters (scoped) */
+    #page-groming-karesto .gk-report-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #e5e7eb;padding-bottom:13px;margin-bottom:14px}
+    #page-groming-karesto .gk-report-header h3{margin:0;font-size:1.18rem!important;letter-spacing:-.02em}
+    #page-groming-karesto .gk-report-header p{max-width:760px;font-size:.82rem!important;line-height:1.45;margin-top:4px!important}
+    #page-groming-karesto .gk-report-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    #page-groming-karesto .gk-report-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px!important;border-radius:9px!important;font-size:.77rem!important;box-shadow:none!important;white-space:nowrap}
+    #page-groming-karesto .gk-report-controls{display:grid;grid-template-columns:minmax(190px,220px) minmax(240px,320px);gap:12px;align-items:end;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:11px 12px;margin:0 0 10px}
+    #page-groming-karesto .gk-report-field{min-width:0;max-width:none!important;flex:initial}
+    #page-groming-karesto .gk-report-field label{display:block;margin:0 0 5px;font-size:.68rem;font-weight:800;letter-spacing:.045em;color:#64748b}
+    #page-groming-karesto .gk-report-field input,
+    #page-groming-karesto .gk-report-field select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #d7dee8;border-radius:8px;background:#fff;color:#1f2937;font-size:.82rem;font-weight:700;box-shadow:none}
+    #page-groming-karesto .gk-report-field input:focus,
+    #page-groming-karesto .gk-report-field select:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.10)}
+    #page-groming-karesto .gk-report-summary{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 9px;font-size:.73rem}
+    #page-groming-karesto .gk-report-summary .groming-kasir-badge{padding:5px 9px;border-radius:8px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:750}
+    #page-groming-karesto .gk-report-legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:9px 11px;margin:0 0 10px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;font-size:.72rem;font-weight:700;color:#475569}
+    #page-groming-karesto .gk-report-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    #page-groming-karesto .gk-report-legend i{font-size:.65rem}
+    #page-groming-karesto .gk-report-legend .gk-legend-black{color:#111827}
+    #page-groming-karesto .gk-report-legend .gk-legend-red{color:#dc2626}
+    #page-groming-karesto .gk-report-legend .gk-legend-yellow{color:#a16207}
+    #page-groming-karesto .gk-report-legend .gk-legend-blue{color:#2563eb}
+    #page-groming-karesto .gk-report-note{margin:8px 1px 0;font-size:.72rem;color:#64748b;line-height:1.45}
+    @media(max-width:720px){
+      #page-groming-karesto .gk-report-controls{grid-template-columns:1fr 1fr}
+      #page-groming-karesto .gk-report-actions{width:100%}
+    }
+    @media(max-width:480px){
+      #page-groming-karesto .gk-report-controls{grid-template-columns:1fr}
+      #page-groming-karesto .gk-report-actions button{flex:1}
+      #page-groming-karesto .gk-report-legend{gap:7px 12px}
+    }
+
+    /* GROMING KARESTO — improved spacing between labels, controls and summary */
+    #page-groming-karesto .gk-report-controls{
+      row-gap:18px !important;
+      column-gap:18px !important;
+      padding:16px 16px 18px !important;
+      margin-bottom:16px !important;
+    }
+    #page-groming-karesto .gk-report-field{
+      display:flex !important;
+      flex-direction:column !important;
+      justify-content:flex-end !important;
+      gap:8px !important;
+      min-width:0 !important;
+    }
+    #page-groming-karesto .gk-report-field label{
+      margin:0 !important;
+      line-height:1.35 !important;
+      padding-left:2px !important;
+    }
+    #page-groming-karesto .gk-report-field input,
+    #page-groming-karesto .gk-report-field select{
+      display:block !important;
+      margin:0 !important;
+      min-height:42px !important;
+    }
+    #page-groming-karesto .gk-report-summary{
+      gap:9px !important;
+      margin:0 0 14px !important;
+      padding:2px 1px 0 !important;
+      line-height:1.5 !important;
+    }
+    #page-groming-karesto .gk-report-summary .groming-kasir-badge{
+      padding:7px 11px !important;
+      min-height:34px !important;
+    }
+    @media(max-width:480px){
+      #page-groming-karesto .gk-report-controls{row-gap:16px !important;padding:15px !important}
+      #page-groming-karesto .gk-report-summary{margin-top:2px !important;gap:8px !important}
+    }
+
+
+    /* GROMING KASIR — samakan kartu filter, ringkasan dan legenda dengan GROMING KARESTO */
+    #page-groming-kasir .gk-report-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #e5e7eb;padding-bottom:13px;margin-bottom:14px}
+    #page-groming-kasir .gk-report-header h3{margin:0;font-size:1.18rem!important;letter-spacing:-.02em}
+    #page-groming-kasir .gk-report-header p{max-width:760px;font-size:.82rem!important;line-height:1.45;margin-top:4px!important}
+    #page-groming-kasir .gk-report-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    #page-groming-kasir .gk-report-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px!important;border-radius:9px!important;font-size:.77rem!important;box-shadow:none!important;white-space:nowrap}
+    #page-groming-kasir .gk-report-controls{display:grid;grid-template-columns:minmax(190px,220px) minmax(240px,320px);gap:12px;align-items:end;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:11px 12px;margin:0 0 10px}
+    #page-groming-kasir .gk-report-field{min-width:0;max-width:none!important;flex:initial;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:8px!important}
+    #page-groming-kasir .gk-report-field label{display:block;margin:0!important;padding-left:2px!important;line-height:1.35!important;font-size:.68rem;font-weight:800;letter-spacing:.045em;color:#64748b}
+    #page-groming-kasir .gk-report-field input,
+    #page-groming-kasir .gk-report-field select{display:block;width:100%;min-height:42px!important;margin:0!important;padding:8px 10px;border:1px solid #d7dee8;border-radius:8px;background:#fff;color:#1f2937;font-size:.82rem;font-weight:700;box-shadow:none}
+    #page-groming-kasir .gk-report-field input:focus,
+    #page-groming-kasir .gk-report-field select:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.10)}
+    #page-groming-kasir .gk-report-summary{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 14px!important;padding:2px 1px 0!important;font-size:.73rem;line-height:1.5!important}
+    #page-groming-kasir .gk-report-summary .groming-kasir-badge{padding:7px 11px!important;min-height:34px;border-radius:8px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;font-weight:750}
+    #page-groming-kasir .gk-report-legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:9px 11px;margin:0 0 10px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;font-size:.72rem;font-weight:700;color:#475569}
+    #page-groming-kasir .gk-report-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    #page-groming-kasir .gk-report-legend i{font-size:.65rem}
+    #page-groming-kasir .gk-report-legend .gk-legend-black{color:#111827}
+    #page-groming-kasir .gk-report-legend .gk-legend-red{color:#dc2626}
+    #page-groming-kasir .gk-report-legend .gk-legend-yellow{color:#a16207}
+    #page-groming-kasir .gk-report-legend .gk-legend-blue{color:#2563eb}
+    #page-groming-kasir .gk-report-note{margin:8px 1px 0;font-size:.72rem;color:#64748b;line-height:1.45}
+    @media(max-width:720px){
+      #page-groming-kasir .gk-report-controls{grid-template-columns:1fr 1fr}
+      #page-groming-kasir .gk-report-actions{width:100%}
+    }
+    @media(max-width:480px){
+      #page-groming-kasir .gk-report-controls{grid-template-columns:1fr;row-gap:16px;padding:15px}
+      #page-groming-kasir .gk-report-actions button{flex:1}
+      #page-groming-kasir .gk-report-legend{gap:7px 12px}
+      #page-groming-kasir .gk-report-summary{margin-top:2px!important;gap:8px!important}
+    }
+
     /* ================= CHECK KARYAWAN ================= */
     .check-karyawan-toolbar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
     .check-karyawan-field{min-width:180px;flex:1}
@@ -2057,8 +2165,8 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           <img src="photo_6188450216411862104_y.jpg" alt="Logo Priangan 2" loading="lazy" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=P+2&background=dc2626&color=fff';">
         </div>
         <h1>ADM PRIANGAN 2</h1>
-        <p>Portal Sistem Operasional Resto & Administrasi Area (Tasik - Garut)</p>
-        <button class="btn-outline-banner" onclick="alert('Silahkan hubungi Psd/Spv jika mengalami masalah login.')">Bantuan Akses?</button>
+        <p>Portal Sistem Operasional Resto & Administrasi Area Priangan 2 (Tasik - Garut)</p>
+        <button class="btn-outline-banner" onclick="alert('Silahkan hubungi Admin Spv/Psd jika mengalami masalah login.')">Bantuan Akses?</button>
       </div>
 
       <div class="center-action-badge">
@@ -2991,14 +3099,14 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       <!-- ================= PAGE: GROMING KASIR (ADMIN, PSD) ================= -->
       <div id="page-groming-kasir" class="role-page-content" style="display:none;">
         <div class="admin-card-item" style="border:2px solid #16a34a;background:#ffffff;">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px;gap:12px;flex-wrap:wrap;">
+          <div class="gk-report-header">
             <div>
               <h3 style="font-size:1.3rem;font-weight:800;color:#15803d;display:flex;align-items:center;gap:10px;">
                 <i class="fa-solid fa-user-clock"></i> GROMING KASIR
               </h3>
               <p style="font-size:.85rem;color:var(--text-muted);margin-top:4px;">Rekap jam check-in kasir per resto berdasarkan tanggal dalam bulan yang dipilih.</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="gk-report-actions">
               <button type="button" onclick="refreshGromingKasirPage()" style="padding:9px 14px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4;color:#15803d;font-size:.8rem;font-weight:800;cursor:pointer;">
                 <i class="fa-solid fa-rotate"></i> Refresh
               </button>
@@ -3007,22 +3115,23 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
               </button>
             </div>
           </div>
-          <div class="groming-kasir-toolbar">
-            <div class="groming-kasir-field" style="max-width:220px;">
-              <label for="groming_kasir_month">FILTER BULAN</label>
-              <input type="month" id="groming_kasir_month" onchange="renderGromingKasirPage()">
+          <div class="groming-kasir-toolbar gk-report-controls">
+            <div class="groming-kasir-field gk-report-field">
+              <label for="groming_kasir_month">BULAN</label>
+              <input type="month" id="groming_kasir_month" onchange="onGromingKasirMonthChange()">
             </div>
-            <div class="groming-kasir-field" style="max-width:300px;">
-              <label for="groming_kasir_resto">FILTER NAMA RESTO</label>
+            <div class="groming-kasir-field gk-report-field">
+              <label for="groming_kasir_resto">NAMA RESTO</label>
               <select id="groming_kasir_resto" onchange="renderGromingKasirPage()"><option value="ALL">SEMUA RESTO</option></select>
             </div>
           </div>
-          <div id="groming_kasir_summary" class="groming-kasir-summary"></div>
-          <div class="groming-kasir-legend" aria-label="Keterangan warna">
-            <span class="gk-legend-black"><i class="fa-solid fa-circle"></i> Hitam = tepat waktu</span>
-            <span class="gk-legend-red"><i class="fa-solid fa-circle"></i> Merah = terlambat</span>
-            <span class="gk-legend-blue"><i class="fa-solid fa-circle"></i> Biru = sakit / izin / cuti / off</span>
-            <span style="color:#64748b;"><i class="fa-solid fa-minus"></i> - = tidak checkin</span>
+          <div id="groming_kasir_summary" class="groming-kasir-summary gk-report-summary"></div>
+          <div class="groming-kasir-legend gk-report-legend" aria-label="Keterangan warna">
+            <span class="gk-legend-black"><i class="fa-solid fa-circle"></i> Tepat waktu</span>
+            <span class="gk-legend-red"><i class="fa-solid fa-circle"></i> Terlambat</span>
+            <span class="gk-legend-yellow"><i class="fa-solid fa-circle"></i> Mendekati batas</span>
+            <span class="gk-legend-blue"><i class="fa-solid fa-circle"></i> Sakit / izin / cuti / off</span>
+            <span style="color:#64748b;"><i class="fa-solid fa-minus"></i> Belum check-in</span>
           </div>
           <div class="groming-kasir-table-wrap">
             <table class="groming-kasir-table">
@@ -3030,8 +3139,8 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
               <tbody id="groming-kasir-tbody"></tbody>
             </table>
           </div>
-          <div style="margin-top:10px;font-size:.76rem;color:var(--text-muted);line-height:1.5;">
-            <i class="fa-solid fa-circle-info"></i> Jam ditampilkan dari data check-in yang tersimpan. Jika tidak ada check-in pada tanggal tersebut ditampilkan <b>-</b>. Warna waktu: <b style="color:#111827;">hitam = tepat waktu</b>, <b style="color:#dc2626;">merah = terlambat</b>, dan <b style="color:#2563eb;">biru = sakit/izin/cuti/off</b>.
+          <div class="gk-report-note">
+            <i class="fa-solid fa-circle-info"></i> Jam ditampilkan dari data check-in yang tersimpan. Jika tidak ada check-in pada tanggal tersebut ditampilkan <b>-</b>. Warna waktu mengikuti keterangan di atas.
           </div>
         </div>
       </div>
@@ -3039,38 +3148,39 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       <!-- ================= PAGE: GROMING KARESTO (ADMIN, PSD) ================= -->
       <div id="page-groming-karesto" class="role-page-content" style="display:none;">
         <div class="admin-card-item" style="border:2px solid #16a34a;background:#ffffff;">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px;gap:12px;flex-wrap:wrap;">
+          <div class="gk-report-header">
             <div>
               <h3 style="font-size:1.3rem;font-weight:800;color:#15803d;display:flex;align-items:center;gap:10px;">
                 <i class="fa-solid fa-user-clock"></i> GROMING KARESTO &amp; KSHIFT
               </h3>
-              <p style="font-size:.85rem;color:var(--text-muted);margin-top:4px;">Rekap jam check-in KARESTO, ACT KARESTO, KSHIFT, dan ACT KSHIFT per resto berdasarkan tanggal dalam bulan yang dipilih.</p>
+              <p style="font-size:.85rem;color:var(--text-muted);margin-top:4px;">Rekap check-in KARESTO, ACT KARESTO, KSHIFT, dan ACT KSHIFT per resto.</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button type="button" onclick="refreshGromingKaRestoPage()" style="padding:9px 14px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4;color:#15803d;font-size:.8rem;font-weight:800;cursor:pointer;">
+            <div class="gk-report-actions">
+              <button type="button" onclick="refreshGromingKaRestoPage()" style="border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;font-weight:800;cursor:pointer;">
                 <i class="fa-solid fa-rotate"></i> Refresh
               </button>
-              <button type="button" onclick="downloadGromingKaRestoExcel()" style="padding:9px 14px;border:1px solid #16a34a;border-radius:10px;background:#16a34a;color:#fff;font-size:.8rem;font-weight:800;cursor:pointer;">
+              <button type="button" onclick="downloadGromingKaRestoExcel()" style="border:1px solid #16a34a;background:#16a34a;color:#fff;font-weight:800;cursor:pointer;">
                 <i class="fa-solid fa-file-excel"></i> Download Excel
               </button>
             </div>
           </div>
-          <div class="groming-kasir-toolbar">
-            <div class="groming-kasir-field" style="max-width:220px;">
-              <label for="groming_karesto_month">FILTER BULAN</label>
+          <div class="groming-kasir-toolbar gk-report-controls">
+            <div class="groming-kasir-field gk-report-field">
+              <label for="groming_karesto_month">BULAN</label>
               <input type="month" id="groming_karesto_month" onchange="renderGromingKaRestoPage()">
             </div>
-            <div class="groming-kasir-field" style="max-width:300px;">
-              <label for="groming_karesto_resto">FILTER NAMA RESTO</label>
+            <div class="groming-kasir-field gk-report-field">
+              <label for="groming_karesto_resto">NAMA RESTO</label>
               <select id="groming_karesto_resto" onchange="renderGromingKaRestoPage()"><option value="ALL">SEMUA RESTO</option></select>
             </div>
           </div>
-          <div id="groming_karesto_summary" class="groming-kasir-summary"></div>
-          <div class="groming-kasir-legend" aria-label="Keterangan warna">
-            <span class="gk-legend-black"><i class="fa-solid fa-circle"></i> Hitam = tepat waktu</span>
-            <span class="gk-legend-red"><i class="fa-solid fa-circle"></i> Merah = terlambat</span>
-            <span class="gk-legend-blue"><i class="fa-solid fa-circle"></i> Biru = sakit / izin / cuti / off</span>
-            <span style="color:#64748b;"><i class="fa-solid fa-minus"></i> - = tidak checkin</span>
+          <div id="groming_karesto_summary" class="groming-kasir-summary gk-report-summary"></div>
+          <div class="groming-kasir-legend gk-report-legend" aria-label="Keterangan warna">
+            <span class="gk-legend-black"><i class="fa-solid fa-circle"></i> Tepat waktu</span>
+            <span class="gk-legend-red"><i class="fa-solid fa-circle"></i> Terlambat</span>
+            <span class="gk-legend-yellow"><i class="fa-solid fa-circle"></i> Mendekati batas</span>
+            <span class="gk-legend-blue"><i class="fa-solid fa-circle"></i> Sakit / izin / cuti / off</span>
+            <span style="color:#64748b;"><i class="fa-solid fa-minus"></i> Belum check-in</span>
           </div>
           <div class="groming-kasir-table-wrap">
             <table class="groming-kasir-table">
@@ -3078,9 +3188,7 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
               <tbody id="groming-karesto-tbody"></tbody>
             </table>
           </div>
-          <div style="margin-top:10px;font-size:.76rem;color:var(--text-muted);line-height:1.5;">
-            <i class="fa-solid fa-circle-info"></i> Jam check-in menggunakan format yang sama dengan GROMING KASIR (titik sebagai pemisah jam, contoh <b>08.30</b>). Jika tidak ada check-in ditampilkan <b>-</b>. Aturan warna mengikuti GROMING KASIR: <b style="color:#111827;">hitam = tepat waktu</b>, <b style="color:#b91c1c;">merah = terlambat</b>, <b style="color:#a16207;background:#fef08a;padding:1px 4px;border-radius:4px;">kuning = mendekati batas maksimal</b>, dan <b style="color:#2563eb;">biru = sakit/izin/cuti/off</b>.
-          </div>
+          <div class="gk-report-note"><i class="fa-solid fa-circle-info"></i> Jam ditampilkan dengan format <b>JJ.MM</b>. Keterangan status ditunjukkan melalui warna di atas.</div>
         </div>
       </div>
 
@@ -5410,13 +5518,52 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
     // Tanggal operasional untuk resto 24 jam: Shift 1 setelah 23:00 masuk hari berikutnya.
     // Fungsi ini juga menangani riwayat lama yang timestamp-nya masih tanggal aktual,
     // tanpa mengubah/menghapus record asli di spreadsheet atau cache.
+    function parseCheckinTimestampMs(value) {
+      if (value === null || value === undefined || value === '') return 0;
+      if (value instanceof Date) return Number.isFinite(value.getTime()) ? value.getTime() : 0;
+      if (typeof value === 'number' || /^\d+(?:\.\d+)?$/.test(String(value).trim())) {
+        let n = Number(value);
+        if (!Number.isFinite(n) || n <= 0) return 0;
+        if (n < 1e12) n *= 1000; // Unix seconds -> milliseconds
+        return n;
+      }
+      const parsed = Date.parse(String(value).trim());
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function parseCheckinDateTimeFallback(record) {
+      const candidates = [record?.dateTime, record?.tanggalWaktu, record?.tanggal_waktu,
+        record?.datetime, record?.createdAt, record?.created_at, record?.tanggal, record?.date];
+      for (const candidate of candidates) {
+        if (candidate === null || candidate === undefined || candidate === '') continue;
+        const raw = String(candidate).trim();
+        // Format Indonesia dd/MM/yyyy atau dd-MM-yyyy, dengan jam opsional (WIB).
+        const idMatch = raw.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (idMatch) {
+          const [, dd, mm, yyyy, hh='00', mi='00', ss='00'] = idMatch;
+          return Date.UTC(+yyyy, +mm-1, +dd, +hh, +mi, +ss) - 7*60*60*1000;
+        }
+        // Format yyyy-MM-dd, dengan jam opsional. Tanpa zona dianggap WIB.
+        const isoMatch = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (isoMatch) {
+          const [, yyyy, mm, dd, hh='00', mi='00', ss='00'] = isoMatch;
+          return Date.UTC(+yyyy, +mm-1, +dd, +hh, +mi, +ss) - 7*60*60*1000;
+        }
+        const direct = parseCheckinTimestampMs(candidate);
+        if (direct) return direct;
+      }
+      return 0;
+    }
+
+    // Tanggal operasional untuk resto 24 jam: Shift 1 setelah 23:00 masuk hari berikutnya.
+    // Mendukung timestamp numerik maupun dateTime teks dari GAS/cache lama.
     function getRecordOperationalInfo(record) {
       if (!record || typeof record !== 'object') return { ymd: '', date: '', time: '', display: record?.dateTime || '-' };
-      const actualMs = Number(record.actualTimestampMs);
-      const savedMs = Number(record.timestampMs);
-      const sourceMs = Number.isFinite(actualMs) && actualMs > 0 ? actualMs : savedMs;
-      if (!Number.isFinite(sourceMs) || sourceMs <= 0) {
-        const raw = String(record.dateTime || record.tanggalWaktu || '');
+      const actualMs = parseCheckinTimestampMs(record.actualTimestampMs || record.actual_timestamp_ms);
+      const savedMs = parseCheckinTimestampMs(record.timestampMs || record.timestamp_ms || record.timestamp || record.createdAt || record.created_at);
+      const sourceMs = actualMs || savedMs || parseCheckinDateTimeFallback(record);
+      if (!sourceMs) {
+        const raw = String(record.dateTime || record.tanggalWaktu || record.tanggal_waktu || record.tanggal || record.date || '');
         return { ymd: '', date: '', time: '', display: raw || '-' };
       }
       const parts = new Intl.DateTimeFormat('en-CA', {
@@ -5425,21 +5572,15 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       }).formatToParts(new Date(sourceMs));
       const get = type => parts.find(p=>p.type===type)?.value || '';
       let y = Number(get('year')), m = Number(get('month')), d = Number(get('day'));
-      const hour = Number(get('hour')), minute = Number(get('minute')), second = Number(get('second'));
+      const hour = Number(get('hour'));
       const shift = String(record.shifting || record.shiftingName || '').trim().toUpperCase().replace(/\s+/g, ' ');
       const restoName = formatRestoName(record.restoName || record.resto || record.cabang || '');
       const timingMap = typeof getRestoMaxCheckinMap === 'function' ? getRestoMaxCheckinMap() : {};
       const timing = timingMap[restoName] || {};
       const timingType = String(timing.type || timing.tipe || timing.jenis || '').toLowerCase().replace(/[ _-]/g, '');
       const is24Jam = String(record.restoType || '').toLowerCase().replace(/[ _-]/g, '').includes('24jam') || ['24jam','24hour','24hours'].includes(timingType);
-      const after2300 = hour >= 23;
-      // Aturan operasional: semua check-in SHIFT 1 pada resto 24 jam
-      // setelah pukul 23:00 masuk ke tanggal operasional berikutnya, termasuk
-      // data yang ditampilkan di Groming Kasir maupun Groming Karesto/Kshift.
-      // Jika actualTimestampMs tidak tersedia, timestampMs dari GAS/sheet sudah
-      // merepresentasikan tanggal operasional: jangan geser dua kali.
-      // Jam tetap memakai waktu aktual; hanya tanggal rekap yang digeser.
-      if (is24Jam && shift === 'SHIFT 1' && after2300 && Number.isFinite(actualMs) && actualMs > 0) {
+      // Hanya geser bila timestamp aktual tersedia agar tanggal operasional dari sheet tidak bergeser dua kali.
+      if (is24Jam && shift === 'SHIFT 1' && hour >= 23 && actualMs) {
         const next = new Date(Date.UTC(y, m - 1, d + 1));
         y = next.getUTCFullYear(); m = next.getUTCMonth() + 1; d = next.getUTCDate();
       }
@@ -5448,7 +5589,6 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       const dateTimeDisplay = `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}, ${time}:${get('second')} WIB`;
       return { ymd, date: ymd, time, display: dateTimeDisplay };
     }
-
     function getRecordWIBInfo(record) {
       if (!record || typeof record !== 'object') return { ymd: '', time: '' };
       const cached = operasionalDerivedCache.get(record);
@@ -9845,15 +9985,14 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
         // melakukan absensi melalui user/akun resto lain.
         const exactKey = `${nik}|${resto}|${info.date}`;
         const nikDateKey = `${nik}|${info.date}`;
-        const ts = Number(c.actualTimestampMs || c.timestampMs) || 0;
-        const exactTs = Number(map[exactKey]?.actualTimestampMs || map[exactKey]?.timestampMs) || 0;
-        const nikDateTs = Number(map[nikDateKey]?.actualTimestampMs || map[nikDateKey]?.timestampMs) || 0;
+        const ts = parseCheckinTimestampMs(c.actualTimestampMs || c.timestampMs || c.timestamp || c.dateTime || c.tanggalWaktu);
+        const exactTs = parseCheckinTimestampMs(map[exactKey]?.actualTimestampMs || map[exactKey]?.timestampMs || map[exactKey]?.timestamp || map[exactKey]?.dateTime || map[exactKey]?.tanggalWaktu);
+        const nikDateTs = parseCheckinTimestampMs(map[nikDateKey]?.actualTimestampMs || map[nikDateKey]?.timestampMs || map[nikDateKey]?.timestamp || map[nikDateKey]?.dateTime || map[nikDateKey]?.tanggalWaktu);
         if (!map[exactKey] || ts >= exactTs) map[exactKey] = c;
         if (!map[nikDateKey] || ts >= nikDateTs) map[nikDateKey] = c;
       });
       return map;
     }
-
     function getGromingKasirCell(record) {
       if (!record) return '<span class="gk-missing">-</span>';
       const shift = String(record.shifting || record.keterangan || record.catatan || '').trim().toUpperCase();
@@ -9883,6 +10022,51 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
 
     let gromingRefreshInProgress = false;
 
+    const gromingArchiveMonthLoads = new Set();
+    const gromingArchiveMonthInFlight = new Set();
+
+    async function loadGromingKasirArchiveMonth(monthValue, forceReload = false) {
+      const monthKey = String(monthValue || '').trim();
+      if (!/^\d{4}-\d{2}$/.test(monthKey)) return;
+      if (!forceReload && (gromingArchiveMonthLoads.has(monthKey) || gromingArchiveMonthInFlight.has(monthKey))) return;
+      if (gromingArchiveMonthInFlight.has(monthKey)) return;
+      gromingArchiveMonthInFlight.add(monthKey);
+      try {
+        const result = await gasRequestJson(
+          { action: 'getArchivedCheckinsByMonth', monthKey },
+          { timeoutMs: 45000, retries: 1, retryDelayMs: 800 }
+        );
+        if (!result || result.status !== 'success') throw new Error(result?.message || 'Gagal mengambil data arsip check-in.');
+        const archived = Array.isArray(result.data?.checkinsList) ? result.data.checkinsList : [];
+        const current = Array.isArray(globalDashboardData?.checkinsList) ? globalDashboardData.checkinsList : [];
+        const byId = new Map();
+        archived.forEach(item => { if (item && item.id) byId.set(String(item.id), item); });
+        // Data database aktif menjadi prioritas jika ada ID yang sama.
+        current.forEach(item => { if (item && item.id) byId.set(String(item.id), item); });
+        const noId = archived.filter(item => item && !item.id);
+        globalDashboardData.checkinsList = Array.from(byId.values()).concat(noId);
+        gromingArchiveMonthLoads.add(monthKey);
+        try {
+          localStorage.setItem('resto_cached_data', JSON.stringify(globalDashboardData));
+          localStorage.setItem('resto_cached_data_at', String(Date.now()));
+        } catch (cacheError) { console.warn('Cache arsip Groming tidak dapat disimpan:', cacheError); }
+        const activeMonth = document.getElementById('groming_kasir_month')?.value;
+        if (activeMonth === monthKey) renderGromingKasirPage();
+        console.info(`[GROMING KASIR] Arsip ${monthKey}: ${archived.length} record.`);
+      } catch (err) {
+        console.error('Gagal memuat arsip Groming Kasir:', err);
+        gromingArchiveMonthLoads.delete(monthKey);
+      } finally {
+        gromingArchiveMonthInFlight.delete(monthKey);
+      }
+    }
+
+    function onGromingKasirMonthChange() {
+      const monthValue = document.getElementById('groming_kasir_month')?.value;
+      renderGromingKasirPage();
+      loadGromingKasirArchiveMonth(monthValue, true);
+    }
+
     async function refreshGromingDataAndRender(renderFn, buttonSelector, monthSelector) {
       // Hindari permintaan getInitialData bertumpuk saat tombol refresh diklik berulang.
       if (gromingRefreshInProgress) return;
@@ -9904,13 +10088,38 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           throw new Error(result?.message || 'Server tidak mengembalikan data terbaru.');
         }
 
-        globalDashboardData = result.data || {};
+        const freshData = result.data || {};
+        const previousData = globalDashboardData || {};
+        const freshCheckins = Array.isArray(freshData.checkinsList) ? freshData.checkinsList : [];
+        const previousCheckins = Array.isArray(previousData.checkinsList) ? previousData.checkinsList : [];
+        const knownIds = new Set(freshCheckins.map(item => String(item?.id || '')).filter(Boolean));
+        const preservedOlder = previousCheckins.filter(item => {
+          if (!item || typeof item !== 'object') return false;
+          const id = String(item.id || '');
+          if (id) return !knownIds.has(id);
+          const nik = String(item.nik || item.NIK || '').trim().toLowerCase();
+          const ymd = getRecordWIBInfo(item).ymd;
+          const resto = String(item.restoName || item.resto || item.cabang || '').trim().toLowerCase();
+          return !freshCheckins.some(fresh =>
+            String(fresh?.nik || fresh?.NIK || '').trim().toLowerCase() === nik &&
+            getRecordWIBInfo(fresh).ymd === ymd &&
+            String(fresh?.restoName || fresh?.resto || fresh?.cabang || '').trim().toLowerCase() === resto
+          );
+        });
+        freshData.checkinsList = freshCheckins.concat(preservedOlder);
+        const previousCursor = Number(previousData.checkinsHistoryBeforeRow);
+        const freshCursor = Number(freshData.checkinsHistoryBeforeRow || 1);
+        if (Number.isFinite(previousCursor) && previousCursor >= 1) {
+          freshData.checkinsHistoryBeforeRow = Math.min(freshCursor, previousCursor);
+        }
+
+        globalDashboardData = { ...previousData, ...freshData };
         if (!globalDashboardData.spvLinksMaster) globalDashboardData.spvLinksMaster = {};
         if (!globalDashboardData.spvLinksIndividual) globalDashboardData.spvLinksIndividual = {};
         if (!globalDashboardData.psdLinksMaster) globalDashboardData.psdLinksMaster = {};
         if (!globalDashboardData.checkinKasirLimits) globalDashboardData.checkinKasirLimits = {};
-        if (!globalDashboardData.checkinsList) globalDashboardData.checkinsList = [];
-        if (!globalDashboardData.karyawanList) globalDashboardData.karyawanList = [];
+        if (!Array.isArray(globalDashboardData.checkinsList)) globalDashboardData.checkinsList = [];
+        if (!Array.isArray(globalDashboardData.karyawanList)) globalDashboardData.karyawanList = [];
 
         localStorage.setItem('resto_checkin_feature_enabled', globalDashboardData.checkinEnabled ? 'true' : 'false');
         try {
@@ -9918,8 +10127,12 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
           localStorage.setItem('resto_cached_data_at', String(Date.now()));
         } catch (e) {}
 
-        const monthFilter = monthSelector ? document.getElementById(monthSelector) : null;
-        if (monthFilter) monthFilter.value = getTodayYMD().slice(0, 7);
+        // Untuk GROMING KASIR, gabungkan arsip bulan terpilih sebelum render akhir.
+        if (renderFn === renderGromingKasirPage) {
+          const selectedMonth = document.getElementById('groming_kasir_month')?.value;
+          if (selectedMonth) await loadGromingKasirArchiveMonth(selectedMonth, true);
+        }
+        // Pertahankan bulan yang sedang dipilih pengguna ketika Refresh ditekan.
         renderFn();
       } catch (err) {
         console.error('Gagal refresh data Groming:', err);
@@ -9935,7 +10148,6 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
         }
       }
     }
-
     function refreshGromingKasirPage() {
       return refreshGromingDataAndRender(
         renderGromingKasirPage,
@@ -9962,6 +10174,10 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
 
       if (!monthEl.value) monthEl.value = getTodayYMD().slice(0, 7);
       const monthValue = monthEl.value;
+      // Muat arsip sesuai bulan terpilih; tidak mengganggu render awal.
+      if (!gromingArchiveMonthLoads.has(monthValue) && !gromingArchiveMonthInFlight.has(monthValue)) {
+        loadGromingKasirArchiveMonth(monthValue, false);
+      }
       const [year, month] = monthValue.split('-').map(Number);
       if (!year || !month) return;
 
@@ -9982,7 +10198,7 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
         `<span class="groming-kasir-badge"><i class="fa-solid fa-calendar-days"></i> ${escapeHtml(monthName)}</span>` +
         `<span class="groming-kasir-badge"><i class="fa-solid fa-user-tie"></i> ${employees.length} kasir</span>` +
         `<span class="groming-kasir-badge"><i class="fa-solid fa-store"></i> ${selectedResto === 'ALL' ? 'Semua resto' : escapeHtml(selectedResto)}</span>`;
-      summary.innerHTML += `<span class="groming-kasir-legend" style="margin:0;padding:6px 10px"><span><i class="fa-solid fa-square" style="color:#fef08a;border:1px solid #facc15"></i> Kuning: check-in kurang dari 5 menit sebelum batas waktu</span></span>`;
+      // Keterangan status kuning ditampilkan satu kali pada legenda utama di atas tabel.
 
       thead.innerHTML = `<tr>
         <th class="gk-no gk-sticky-1">NO</th>
@@ -10162,8 +10378,7 @@ header nav,.main-nav,.nav-container,.top-nav{font-family:var(--adm-font-family)!
       summary.innerHTML =
         `<span class="groming-kasir-badge"><i class="fa-solid fa-calendar-days"></i> ${escapeHtml(monthName)}</span>` +
         `<span class="groming-kasir-badge"><i class="fa-solid fa-user-tie"></i> ${employees.length} KARESTO &amp; KSHIFT</span>` +
-        `<span class="groming-kasir-badge"><i class="fa-solid fa-store"></i> ${selectedResto === 'ALL' ? 'Semua resto' : escapeHtml(selectedResto)}</span>` +
-        `<span class="groming-kasir-legend" style="margin:0;padding:6px 10px"><span><i class="fa-solid fa-square" style="color:#fef08a;border:1px solid #facc15"></i> Kuning: check-in kurang dari 5 menit sebelum batas maksimal</span><span><i class="fa-solid fa-square" style="color:#fee2e2;border:1px solid #fca5a5"></i> Merah: terlambat</span></span>`;
+        `<span class="groming-kasir-badge"><i class="fa-solid fa-store"></i> ${selectedResto === 'ALL' ? 'Semua resto' : escapeHtml(selectedResto)}</span>`;
 
       thead.innerHTML = `<tr>
         <th class="gk-no gk-sticky-1">NO</th>
